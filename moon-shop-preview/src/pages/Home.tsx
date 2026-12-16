@@ -340,8 +340,8 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
                       referrerPolicy="no-referrer"
                     />
                   </Link>
-                  <div className="absolute bottom-0 left-0 right-0 p-8 z-20 bg-gradient-to-t from-brand-green/90 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-500">
-                    <button 
+                  <div className="absolute bottom-0 left-0 right-0 p-8 z-20 bg-gradient-to-t from-brand-green/90 to-transparent sm:translate-y-full sm:group-hover:translate-y-0 transition-transform duration-500">
+                    <button
                       onClick={() => onAddToCart(product)}
                       className="w-full py-4 bg-brand-gold text-white font-bold uppercase text-[10px] tracking-[0.3em] hover:bg-white hover:text-brand-gold transition-colors"
                     >

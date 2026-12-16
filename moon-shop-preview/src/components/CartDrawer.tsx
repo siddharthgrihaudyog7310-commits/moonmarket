@@ -44,7 +44,7 @@ export default function CartDrawer({ isOpen, onClose, items, onUpdateQuantity, o
             <div className="p-6 border-b border-white/10 flex justify-between items-center bg-white/5">
               <div className="flex items-center space-x-3">
                 <ShoppingBag className="text-brand-gold" size={24} />
-                <h2 className="text-xl font-bold tracking-tight uppercase">Your Arsenal</h2>
+                <h2 className="text-xl font-bold tracking-tight uppercase">Your Cart</h2>
               </div>
               <button 
                 onClick={onClose}
