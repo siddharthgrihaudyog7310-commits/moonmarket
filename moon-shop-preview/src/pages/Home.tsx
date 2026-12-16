@@ -240,62 +240,6 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
         </div>
       </section>
 
-      {/* Philosophy Section - Orchard to Table, told through real product photography */}
-      <section className="bg-white py-24 lg:py-32 relative overflow-hidden">
-        <div className="max-w-[1400px] mx-auto px-6 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-32 items-center">
-            <div className="order-2 lg:order-1 space-y-12">
-              <div className="space-y-8">
-                <div className="flex flex-col space-y-4">
-                  <div className="w-12 h-px bg-brand-gold mb-2" />
-                  <span className="text-[10px] font-bold uppercase tracking-[0.5em] text-brand-gold">Our Philosophy</span>
-                </div>
-              <h3 className="text-5xl md:text-7xl font-serif italic text-brand-green leading-[1.1] font-medium">
-                  Orchard to Table Integrity
-                </h3>
-              </div>
-
-              <p className="text-lg md:text-xl text-brand-green/70 leading-relaxed font-normal max-w-lg">
-                "We believe in the slow science of quality. Every almond, every date, and every seed is evaluated through our rigorous quality protocol."
-              </p>
-
-              <div className="grid grid-cols-2 gap-8 pt-8 border-t border-brand-green/5">
-                <div className="space-y-1">
-                  <p className="text-4xl md:text-5xl font-serif font-semibold italic text-brand-gold">0%</p>
-                  <p className="text-[9px] md:text-[10px] text-brand-green font-bold uppercase tracking-[0.2em] leading-tight opacity-70">Additives & <br/> Syrups</p>
-                </div>
-                <div className="space-y-1">
-                  <p className="text-4xl md:text-5xl font-serif font-semibold italic text-brand-gold">100%</p>
-                  <p className="text-[9px] md:text-[10px] text-brand-green font-bold uppercase tracking-[0.2em] leading-tight opacity-70">Direct Path <br/> Sourcing</p>
-                </div>
-              </div>
-            </div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
-              className="order-1 lg:order-2 relative"
-            >
-              <div className="absolute inset-0 border border-brand-gold/20 translate-x-6 translate-y-6 md:translate-x-12 md:translate-y-12 -z-10" />
-              <div className="aspect-[4/5] overflow-hidden grayscale hover:grayscale-0 transition-all duration-1000">
-                <img
-                  src="https://i.postimg.cc/Z5xkvqYJ/a-premium-lifestyle-photograph-of-a-mode-ZD9WMza-KSb-Wu-F-Px-CWEl-EA-LVk2q-Duu-T2Okoz2j48WACg-sd.jpg"
-                  className="w-full h-full object-cover shadow-2xl"
-                  alt="Moon Source"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
-              <div className="absolute bottom-10 left-10 bg-white/90 backdrop-blur-md p-8 shadow-2xl hidden md:block">
-                <p className="text-brand-gold text-[10px] font-black uppercase tracking-widest mb-2">Quality Seal</p>
-                <p className="text-brand-green font-serif italic text-xl">Moon Certified</p>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
       {/* Spices Section - "Authentic Aromatic Masale" */}
       <section className="bg-brand-cream/50 py-24 lg:py-32 overflow-hidden">
         <div className="max-w-[1400px] mx-auto px-6 sm:px-8">
