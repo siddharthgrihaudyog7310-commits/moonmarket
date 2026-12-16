@@ -107,10 +107,8 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
             </div>
             <div className="relative flex justify-center lg:justify-end">
               <div className="w-full max-w-[280px] sm:max-w-sm border border-brand-gold/40 bg-white/40 backdrop-blur-sm rounded-2xl px-6 py-8 sm:px-8 sm:py-10">
-                <div className="flex items-center justify-center gap-3 mb-8">
-                  <span className="h-px w-8 bg-brand-gold/60" />
-                  <span className="text-brand-gold text-[9px] font-bold uppercase tracking-[0.3em]">Why Moon</span>
-                  <span className="h-px w-8 bg-brand-gold/60" />
+                <div className="flex items-center justify-center mb-8">
+                  <span className="h-px w-20 bg-brand-gold/60" />
                 </div>
                 <div className="grid grid-cols-2 gap-x-6 gap-y-8 text-center">
                   <div>
