@@ -1,5 +1,5 @@
 import { motion, Variants } from 'motion/react';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronDown, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PRODUCTS, CATEGORIES } from '../data';
 import ProductCard from '../components/ProductCard';
@@ -237,6 +237,25 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
               </div>
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* Bulk Orders CTA Banner */}
+      <section className="bg-brand-green py-16 lg:py-20">
+        <div className="max-w-[1400px] mx-auto px-6 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+          <div>
+            <span className="text-brand-gold text-[10px] font-black uppercase tracking-[0.5em] block mb-3">For Shops, Events & Gifting</span>
+            <h3 className="text-2xl md:text-3xl font-serif italic text-white leading-tight">Looking to order in bulk?</h3>
+          </div>
+          <a
+            href="https://wa.me/917054578781?text=Hi%2C%20I%27m%20interested%20in%20placing%20a%20bulk%20order."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-4 bg-brand-gold text-white px-10 py-5 font-black uppercase text-[11px] tracking-[0.3em] hover:bg-white hover:text-brand-green transition-colors shrink-0"
+          >
+            <MessageCircle size={16} />
+            Chat With Us on WhatsApp
+          </a>
         </div>
       </section>
 
