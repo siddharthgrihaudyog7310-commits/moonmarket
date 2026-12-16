@@ -16,7 +16,7 @@ export default function StoryVideo() {
             </p>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[380px] aspect-[640/1148] bg-black shadow-2xl overflow-hidden">
+          <div className="relative mx-auto w-full max-w-[380px] aspect-square bg-black shadow-2xl overflow-hidden">
             <video
               src="/videos/our-story.mp4"
               poster="/videos/our-story-poster.jpg"
