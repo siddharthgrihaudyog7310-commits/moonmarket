@@ -54,15 +54,15 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
             <span className="inline-block text-brand-gold font-bold tracking-[0.4em] uppercase text-[9px] md:text-[10px] mb-10 bg-white/10 backdrop-blur-xl px-8 py-3 border border-white/20 whitespace-nowrap">
               Premium Dry Fruit Collection
             </span>
-            <img
-              src="/logo-full.png"
-              alt="Moon Spices & Groceries"
-              className="w-[240px] sm:w-[320px] md:w-[400px] lg:w-[460px] mx-auto mb-10"
+            <h1
+              className="font-serif italic text-white text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-[1.05] mb-10"
               style={{
                 filter:
                   'drop-shadow(0 0 3px rgba(0,0,0,0.9)) drop-shadow(0 0 14px rgba(0,0,0,0.75)) drop-shadow(0 10px 20px rgba(0,0,0,0.6))',
               }}
-            />
+            >
+              Real Nuts. <br className="sm:hidden" />Real Freshness.
+            </h1>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-10">
               <Link 
                 to="/shop" 
