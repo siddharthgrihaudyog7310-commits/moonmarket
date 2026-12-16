@@ -18,7 +18,7 @@ export const PRODUCTS: Product[] = [
       '250g Premium Almonds + 250g Whole Cashews',
       'Best value — save over buying separately',
       'No added sugar or preservatives',
-      '100% natural, sun-dried',
+      'Sun-dried',
     ],
   },
   {
@@ -37,7 +37,7 @@ export const PRODUCTS: Product[] = [
       'Rich source of Vitamin E',
       'High in protein & fibre',
       'No added sugar or preservatives',
-      '100% natural, sun-dried',
+      'Sun-dried',
     ],
   },
   {
@@ -72,7 +72,7 @@ export const PRODUCTS: Product[] = [
       'Naturally sweet — no added sugar',
       'Good source of iron & potassium',
       'Hand-cleaned, plump kernels',
-      '100% natural, sun-dried',
+      'Sun-dried',
     ],
   },
   {
@@ -88,7 +88,7 @@ export const PRODUCTS: Product[] = [
       'Naturally sweet — no added sugar',
       'Good source of dietary fibre',
       'Rich in calcium & potassium',
-      '100% natural, sun-dried',
+      'Sun-dried',
     ],
   },
   {
@@ -105,7 +105,7 @@ export const PRODUCTS: Product[] = [
       'Naturally sweet — no added sugar',
       'Good source of dietary fibre',
       'Rich in iron & potassium',
-      '100% natural, sun-dried',
+      'Sun-dried',
     ],
   },
   {
@@ -123,7 +123,7 @@ export const PRODUCTS: Product[] = [
       'Rich in omega-3 fatty acids',
       'High in dietary fibre',
       'Good source of plant protein',
-      '100% natural, no additives',
+      'No additives',
     ],
   },
   {
@@ -139,7 +139,7 @@ export const PRODUCTS: Product[] = [
       'Good source of healthy fats',
       'Rich in magnesium',
       'Hand-cleaned & sorted',
-      '100% natural, no additives',
+      'No additives',
     ],
   },
   {
@@ -155,7 +155,7 @@ export const PRODUCTS: Product[] = [
       'Good source of healthy fats & protein',
       'Rich in magnesium & zinc',
       'Hand-cleaned & sorted',
-      '100% natural, no additives',
+      'No additives',
     ],
   },
   {
@@ -173,7 +173,7 @@ export const PRODUCTS: Product[] = [
       'Rich in calcium & iron',
       'Good source of healthy fats',
       'Hand-cleaned & sorted',
-      '100% natural, no additives',
+      'No additives',
     ],
   },
   {
@@ -191,7 +191,7 @@ export const PRODUCTS: Product[] = [
       'Rich in magnesium & zinc',
       'Good source of plant protein',
       'Hand-cleaned & sorted',
-      '100% natural, no additives',
+      'No additives',
     ],
   },
   {
@@ -207,7 +207,7 @@ export const PRODUCTS: Product[] = [
       'Rich in omega-3 fatty acids',
       'High in dietary fibre',
       'Hand-cleaned & sorted',
-      '100% natural, no additives',
+      'No additives',
     ],
   },
   {
@@ -224,7 +224,7 @@ export const PRODUCTS: Product[] = [
     image: '/products/jeera-100g.png',
     imagesByWeight: { '250g': '/products/jeera-250g.png' },
     isBestseller: true,
-    additionalInfo: ['Warm, earthy aroma', 'Kitchen essential', 'Cleaned & sorted', '100% natural'],
+    additionalInfo: ['Warm, earthy aroma', 'Kitchen essential', 'Cleaned & sorted', 'No additives'],
   },
   {
     id: 'sarso-kali',
@@ -235,7 +235,7 @@ export const PRODUCTS: Product[] = [
     price: 20,
     weightOptions: ['100g'],
     image: '/products/sarso-kali-100g.png',
-    additionalInfo: ['Pungent, nutty flavour', 'South Indian & Bengali staple', 'Cleaned & sorted', '100% natural'],
+    additionalInfo: ['Pungent, nutty flavour', 'South Indian & Bengali staple', 'Cleaned & sorted', 'No additives'],
   },
   {
     id: 'rai',
@@ -246,7 +246,7 @@ export const PRODUCTS: Product[] = [
     price: 40,
     weightOptions: ['100g'],
     image: '/products/rai-100g.png',
-    additionalInfo: ['Sharp, pungent flavour', 'Everyday tempering spice', 'Cleaned & sorted', '100% natural'],
+    additionalInfo: ['Sharp, pungent flavour', 'Everyday tempering spice', 'Cleaned & sorted', 'No additives'],
   },
   {
     id: 'sounf-maheen',
@@ -257,7 +257,7 @@ export const PRODUCTS: Product[] = [
     price: 80,
     weightOptions: ['100g'],
     image: '/products/sounf-maheen-100g.png',
-    additionalInfo: ['Sweet, delicate aroma', 'Popular after-meal freshener', 'Cleaned & sorted', '100% natural'],
+    additionalInfo: ['Sweet, delicate aroma', 'Popular after-meal freshener', 'Cleaned & sorted', 'No additives'],
   },
   {
     id: 'sauf-moti',
@@ -268,7 +268,7 @@ export const PRODUCTS: Product[] = [
     price: 60,
     weightOptions: ['100g'],
     image: '/products/sauf-moti-100g.png',
-    additionalInfo: ['Bold, sweet aroma', 'Large, crunchy seeds', 'Cleaned & sorted', '100% natural'],
+    additionalInfo: ['Bold, sweet aroma', 'Large, crunchy seeds', 'Cleaned & sorted', 'No additives'],
   },
   {
     id: 'sarso-peeli',
@@ -279,7 +279,7 @@ export const PRODUCTS: Product[] = [
     price: 30,
     weightOptions: ['100g'],
     image: '/products/sarso-peeli-100g.png',
-    additionalInfo: ['Sharp, tangy flavour', 'Essential tempering spice', 'Cleaned & sorted', '100% natural'],
+    additionalInfo: ['Sharp, tangy flavour', 'Essential tempering spice', 'Cleaned & sorted', 'No additives'],
   },
   {
     id: 'posta-dana',
@@ -290,7 +290,7 @@ export const PRODUCTS: Product[] = [
     price: 300,
     weightOptions: ['100g'],
     image: '/products/posta-dana-100g.png',
-    additionalInfo: ['Mild, nutty flavour', 'Used to enrich gravies', 'Cleaned & sorted', '100% natural'],
+    additionalInfo: ['Mild, nutty flavour', 'Used to enrich gravies', 'Cleaned & sorted', 'No additives'],
   },
   {
     id: 'ajwain',
@@ -301,7 +301,7 @@ export const PRODUCTS: Product[] = [
     price: 60,
     weightOptions: ['100g'],
     image: '/products/ajwain-100g.png',
-    additionalInfo: ['Sharp, aromatic flavour', 'Popular in tempering & parathas', 'Cleaned & sorted', '100% natural'],
+    additionalInfo: ['Sharp, aromatic flavour', 'Popular in tempering & parathas', 'Cleaned & sorted', 'No additives'],
   },
   {
     id: 'kalonji',
@@ -312,7 +312,7 @@ export const PRODUCTS: Product[] = [
     price: 60,
     weightOptions: ['100g'],
     image: '/products/kalonji-100g.png',
-    additionalInfo: ['Sharp, peppery flavour', 'Popular in pickles & naan', 'Cleaned & sorted', '100% natural'],
+    additionalInfo: ['Sharp, peppery flavour', 'Popular in pickles & naan', 'Cleaned & sorted', 'No additives'],
   },
   {
     id: 'kali-mirch',
@@ -323,7 +323,7 @@ export const PRODUCTS: Product[] = [
     price: 160,
     weightOptions: ['100g'],
     image: '/products/kali-mirch.png',
-    additionalInfo: ['Sharp, woody heat', 'Universal seasoning essential', 'Cleaned & sorted', '100% natural'],
+    additionalInfo: ['Sharp, woody heat', 'Universal seasoning essential', 'Cleaned & sorted', 'No additives'],
   },
   {
     id: 'chilli-whole',
@@ -334,7 +334,7 @@ export const PRODUCTS: Product[] = [
     price: 60,
     weightOptions: ['100g'],
     image: '/products/chilli-whole-100g.png',
-    additionalInfo: ['Deep, smoky heat', 'Popular in tempering & pickles', 'Cleaned & sorted', '100% natural'],
+    additionalInfo: ['Deep, smoky heat', 'Popular in tempering & pickles', 'Cleaned & sorted', 'No additives'],
   },
   {
     id: 'coriander-whole',
@@ -345,7 +345,7 @@ export const PRODUCTS: Product[] = [
     price: 100,
     weightOptions: ['250g'],
     image: '/products/coriander-whole-250g.png',
-    additionalInfo: ['Mild, citrusy aroma', 'Base spice for curries & masalas', 'Cleaned & sorted', '100% natural'],
+    additionalInfo: ['Mild, citrusy aroma', 'Base spice for curries & masalas', 'Cleaned & sorted', 'No additives'],
   },
   {
     // NOTE: price is a PLACEHOLDER (owner has not confirmed the real
@@ -359,7 +359,7 @@ export const PRODUCTS: Product[] = [
     price: 150,
     weightOptions: ['100g'],
     image: '/products/garam-masala-whole-100g.png',
-    additionalInfo: ['Fragrant whole-spice blend', 'For tempering & slow cooking', 'Cleaned & sorted', '100% natural'],
+    additionalInfo: ['Fragrant whole-spice blend', 'For tempering & slow cooking', 'Cleaned & sorted', 'No additives'],
   },
   {
     id: 'kuttu-atta',
@@ -374,7 +374,7 @@ export const PRODUCTS: Product[] = [
       'Naturally gluten-free',
       'Good source of protein & fibre',
       'Ideal for vrat/fasting recipes',
-      '100% natural, no additives',
+      'No additives',
     ],
   },
   {
@@ -390,7 +390,7 @@ export const PRODUCTS: Product[] = [
       'Naturally gluten-free',
       'Good source of potassium',
       'Ideal for vrat/fasting recipes',
-      '100% natural, no additives',
+      'No additives',
     ],
   },
 ];

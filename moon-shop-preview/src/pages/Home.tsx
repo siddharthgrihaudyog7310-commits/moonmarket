@@ -37,7 +37,7 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
       {/* Trust Stats Bar */}
       <div className="bg-gradient-to-r from-[#CBA253] via-brand-gold to-[#CBA253] text-brand-green text-center py-2.5 px-4 mt-20">
         <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.25em] whitespace-nowrap overflow-x-auto scrollbar-hide">
-          Since 1996 &nbsp;·&nbsp; 100% Natural &nbsp;·&nbsp; Hygienically Packed &nbsp;·&nbsp; Pan-India Delivery
+          Since 1996 &nbsp;·&nbsp; Hygienically Packed &nbsp;·&nbsp; Pan-India Delivery
         </p>
       </div>
 
@@ -120,8 +120,8 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
                     <p className="mt-1 text-brand-green/70 text-[9px] font-bold uppercase tracking-[0.2em]">Products</p>
                   </div>
                   <div>
-                    <p className="font-serif italic text-brand-green text-3xl sm:text-4xl">100%</p>
-                    <p className="mt-1 text-brand-green/70 text-[9px] font-bold uppercase tracking-[0.2em]">Natural</p>
+                    <p className="font-serif italic text-brand-green text-3xl sm:text-4xl">Hygienic</p>
+                    <p className="mt-1 text-brand-green/70 text-[9px] font-bold uppercase tracking-[0.2em]">Packaging</p>
                   </div>
                   <div>
                     <p className="font-serif italic text-brand-green text-3xl sm:text-4xl">Pan</p>
@@ -383,8 +383,6 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
         >
           {[1,2,3,4].map(i => (
             <div key={i} className="flex items-center gap-24">
-              <span>100% Natural</span>
-              <span className="opacity-30">/</span>
               <span>Hygienically Packed</span>
               <span className="opacity-30">/</span>
               <span>Pan-India Delivery</span>
