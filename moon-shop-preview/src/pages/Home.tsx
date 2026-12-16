@@ -279,17 +279,13 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
               className="order-1 lg:order-2 relative"
             >
               <div className="absolute inset-0 border border-brand-gold/20 translate-x-6 translate-y-6 md:translate-x-12 md:translate-y-12 -z-10" />
-              <div className="grid grid-cols-2 gap-3 aspect-[4/5]">
-                {['/products/almonds-500g.jpg', '/products/raisins.jpg', '/products/dry-figs.jpg', '/products/cashews-500g.jpg'].map((src) => (
-                  <div key={src} className="overflow-hidden bg-brand-cream/40">
-                    <img
-                      src={src}
-                      className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000"
-                      alt=""
-                      referrerPolicy="no-referrer"
-                    />
-                  </div>
-                ))}
+              <div className="aspect-[4/5] overflow-hidden grayscale hover:grayscale-0 transition-all duration-1000">
+                <img
+                  src="https://i.postimg.cc/Z5xkvqYJ/a-premium-lifestyle-photograph-of-a-mode-ZD9WMza-KSb-Wu-F-Px-CWEl-EA-LVk2q-Duu-T2Okoz2j48WACg-sd.jpg"
+                  className="w-full h-full object-cover shadow-2xl"
+                  alt="Moon Source"
+                  referrerPolicy="no-referrer"
+                />
               </div>
               <div className="absolute bottom-10 left-10 bg-white/90 backdrop-blur-md p-8 shadow-2xl hidden md:block">
                 <p className="text-brand-gold text-[10px] font-black uppercase tracking-widest mb-2">Quality Seal</p>
