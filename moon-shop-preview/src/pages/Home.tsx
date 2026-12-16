@@ -1,5 +1,5 @@
 import { motion, Variants } from 'motion/react';
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowRight, MessageCircle, ShieldCheck, Truck, RefreshCcw } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PRODUCTS, CATEGORIES } from '../data';
 import ProductCard from '../components/ProductCard';
@@ -106,28 +106,20 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
               </div>
             </div>
             <div className="relative flex justify-center lg:justify-end">
-              <div className="w-full max-w-[280px] sm:max-w-sm border border-brand-gold/40 bg-white/40 backdrop-blur-sm rounded-2xl px-6 py-8 sm:px-8 sm:py-10">
-                <div className="flex items-center justify-center mb-8">
-                  <span className="h-px w-20 bg-brand-gold/60" />
-                </div>
-                <div className="grid grid-cols-2 gap-x-6 gap-y-8 text-center">
-                  <div>
-                    <p className="font-serif italic text-brand-green text-3xl sm:text-4xl">1996</p>
-                    <p className="mt-1 text-brand-green/70 text-[9px] font-bold uppercase tracking-[0.2em]">Est. Since</p>
+              <div className="w-full max-w-[280px] sm:max-w-sm border border-brand-gold/40 bg-white/40 backdrop-blur-sm rounded-2xl px-8 py-10 sm:px-10 sm:py-12 space-y-8">
+                {[
+                  { icon: ShieldCheck, title: 'Obsessive Quality', desc: 'Hand-inspected harvest' },
+                  { icon: Truck, title: 'Direct Transit', desc: 'Farm to your table' },
+                  { icon: RefreshCcw, title: 'Purity Promise', desc: 'No additives, ever' },
+                ].map((item) => (
+                  <div key={item.title} className="flex items-center gap-4">
+                    <item.icon size={22} className="text-brand-gold shrink-0" strokeWidth={1.5} />
+                    <div>
+                      <p className="text-brand-green font-bold uppercase text-xs tracking-[0.15em]">{item.title}</p>
+                      <p className="text-brand-green/60 text-xs">{item.desc}</p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="font-serif italic text-brand-green text-3xl sm:text-4xl">27+</p>
-                    <p className="mt-1 text-brand-green/70 text-[9px] font-bold uppercase tracking-[0.2em]">Products</p>
-                  </div>
-                  <div>
-                    <p className="font-serif italic text-brand-green text-3xl sm:text-4xl">Hygienic</p>
-                    <p className="mt-1 text-brand-green/70 text-[9px] font-bold uppercase tracking-[0.2em]">Packaging</p>
-                  </div>
-                  <div>
-                    <p className="font-serif italic text-brand-green text-3xl sm:text-4xl">Pan</p>
-                    <p className="mt-1 text-brand-green/70 text-[9px] font-bold uppercase tracking-[0.2em]">India Delivery</p>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
           </motion.div>
