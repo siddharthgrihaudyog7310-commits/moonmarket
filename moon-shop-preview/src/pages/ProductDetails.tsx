@@ -226,7 +226,7 @@ export default function ProductDetails({ onAddToCart }: { onAddToCart: (product:
                         exit={{ opacity: 0, y: -6 }}
                         className="relative z-10"
                       >
-                        Added to Harvest ✓
+                        Added to Cart ✓
                       </motion.span>
                     ) : (
                       <motion.span
@@ -237,7 +237,7 @@ export default function ProductDetails({ onAddToCart }: { onAddToCart: (product:
                         className="relative z-10 flex items-center space-x-4"
                       >
                         <ShoppingBag size={18} />
-                        <span>Add to Harvest</span>
+                        <span>Add to Cart</span>
                       </motion.span>
                     )}
                   </AnimatePresence>

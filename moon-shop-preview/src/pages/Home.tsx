@@ -345,7 +345,7 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
                       onClick={() => onAddToCart(product)}
                       className="w-full py-4 bg-brand-gold text-white font-bold uppercase text-[10px] tracking-[0.3em] hover:bg-white hover:text-brand-gold transition-colors"
                     >
-                      Add to Harvest
+                      Add to Cart
                     </button>
                   </div>
                 </div>
