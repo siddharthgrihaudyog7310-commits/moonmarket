@@ -4,11 +4,11 @@ import { AnimatePresence, motion } from 'motion/react';
 const SLIDE_DURATION = 6000;
 
 const SLIDES = [
-  '/products/almonds-500g.jpg',
-  '/products/cashews-500g.jpg',
-  '/products/raisins.jpg',
-  '/products/dry-figs.jpg',
-  '/products/jeera-250g.jpg',
+  '/products/almonds-500g.png',
+  '/products/cashews-500g.png',
+  '/products/raisins.png',
+  '/products/dry-figs.png',
+  '/products/jeera-250g.png',
 ];
 
 export default function HeroSlideshow() {

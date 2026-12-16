@@ -107,7 +107,7 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
             </div>
             <div className="relative flex justify-center lg:justify-end">
               <img
-                src="/products/combo-almonds-cashews.jpg"
+                src="/products/combo-almonds-cashews.png"
                 alt="Moon dry fruits combo"
                 className="w-full max-w-[280px] sm:max-w-sm object-contain drop-shadow-2xl"
                 referrerPolicy="no-referrer"
@@ -162,7 +162,7 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
       <section className="bg-brand-green py-32 lg:py-48 overflow-hidden relative">
         <div className="absolute inset-0 opacity-40">
           <img
-            src="/products/jeera-250g.jpg"
+            src="/products/jeera-250g.png"
             className="w-full h-full object-cover scale-110 blur-sm"
             alt=""
             referrerPolicy="no-referrer"
@@ -181,7 +181,7 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
                <div className="aspect-[16/9] bg-black/40 backdrop-blur-3xl border border-white/10 relative group overflow-hidden shadow-2xl rounded-sm">
                  <div className="absolute inset-0 bg-gradient-to-br from-brand-gold/20 via-transparent to-brand-green/40 z-10 opacity-30 mix-blend-overlay" />
                  <img
-                    src="/products/combo-almonds-cashews.jpg"
+                    src="/products/combo-almonds-cashews.png"
                     className="w-full h-full object-contain p-8 bg-white group-hover:scale-105 transition-transform duration-1000 ease-out"
                     alt="Premium Selection"
                     referrerPolicy="no-referrer"
