@@ -7,6 +7,7 @@ import { Product } from '../types';
 import HeroSlideshow from '../components/HeroSlideshow';
 import ErrorBoundary from '../components/ErrorBoundary';
 import IntroSplash from '../components/IntroSplash';
+import StoryVideo from '../components/StoryVideo';
 
 export default function Home({ onAddToCart }: { onAddToCart: (product: Product) => void }) {
   const containerVariants: Variants = {
@@ -125,6 +126,8 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
           </div>
         </div>
       </section>
+
+      <StoryVideo />
 
       {/* Brand Elevation Section */}
       <section className="bg-brand-green py-32 lg:py-48 overflow-hidden relative">
