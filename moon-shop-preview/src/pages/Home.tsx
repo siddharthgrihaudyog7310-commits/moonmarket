@@ -1,10 +1,9 @@
 import { motion, Variants } from 'motion/react';
-import { ArrowRight, ChevronDown, MessageCircle } from 'lucide-react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PRODUCTS, CATEGORIES } from '../data';
 import ProductCard from '../components/ProductCard';
 import { Product } from '../types';
-import HeroSlideshow from '../components/HeroSlideshow';
 import ErrorBoundary from '../components/ErrorBoundary';
 import IntroSplash from '../components/IntroSplash';
 import StoryVideo from '../components/StoryVideo';
@@ -35,56 +34,86 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
       <ErrorBoundary>
         <IntroSplash />
       </ErrorBoundary>
-      {/* Hero Section */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <ErrorBoundary>
-            <HeroSlideshow />
-          </ErrorBoundary>
-          <div className="absolute inset-0 bg-black/10 pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-brand-cream/100 pointer-events-none" />
-        </div>
+      {/* Trust Stats Bar */}
+      <div className="bg-gradient-to-r from-[#CBA253] via-brand-gold to-[#CBA253] text-brand-green text-center py-2.5 px-4 mt-20">
+        <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.25em] whitespace-nowrap overflow-x-auto scrollbar-hide">
+          Since 1996 &nbsp;·&nbsp; 100% Natural &nbsp;·&nbsp; Hygienically Packed &nbsp;·&nbsp; Pan-India Delivery
+        </p>
+      </div>
 
-        <div className="relative z-10 max-w-[1400px] mx-auto px-4 w-full text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <span className="inline-block text-brand-gold font-bold tracking-[0.4em] uppercase text-[9px] md:text-[10px] mb-10 bg-white/10 backdrop-blur-xl px-8 py-3 border border-white/20 whitespace-nowrap">
-              Premium Dry Fruit Collection
-            </span>
-            <h1
-              className="font-serif italic text-white text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-[1.05] mb-10"
-              style={{
-                filter:
-                  'drop-shadow(0 0 3px rgba(0,0,0,0.9)) drop-shadow(0 0 14px rgba(0,0,0,0.75)) drop-shadow(0 10px 20px rgba(0,0,0,0.6))',
-              }}
-            >
-              Real Nuts. <br className="sm:hidden" />Real Freshness.
-            </h1>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-10">
-              <Link 
-                to="/shop" 
-                className="group relative bg-brand-green text-white px-12 py-5 rounded-none font-bold uppercase text-[10px] tracking-[0.4em] transition-all overflow-hidden shadow-[0_20px_40px_rgba(0,0,0,0.2)] w-full sm:w-auto min-w-[240px] text-center"
+      {/* Category Icon Row */}
+      <div className="bg-brand-green py-7">
+        <div className="max-w-[1400px] mx-auto px-4">
+          <div className="flex items-center gap-7 sm:gap-10 overflow-x-auto sm:justify-center sm:flex-wrap scrollbar-hide">
+            {CATEGORIES.map((cat) => (
+              <Link
+                key={cat.name}
+                to={`/shop?category=${cat.name}`}
+                className="flex flex-col items-center gap-2.5 group shrink-0"
               >
-                <span className="relative z-10">Shop the Catalog</span>
-                <div className="absolute inset-0 bg-brand-gold translate-y-[101%] group-hover:translate-y-0 transition-transform duration-500 ease-out" />
+                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/10 group-hover:bg-white/20 flex items-center justify-center p-2.5 transition-colors">
+                  <img
+                    src={cat.image}
+                    alt={cat.name}
+                    className="w-full h-full object-contain"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+                <span className="text-white/80 group-hover:text-brand-gold text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-center leading-tight max-w-[70px] transition-colors">
+                  {cat.name}
+                </span>
               </Link>
-              <a
-                href="https://www.instagram.com/moon_spices_groceries"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white hover:text-brand-gold transition-colors font-bold uppercase text-[10px] tracking-[0.4em] px-4 py-5 border-b border-white/20 h-fit hover:border-brand-gold"
-              >
-                Our Story
-              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Hero Banner */}
+      <section className="bg-brand-cream py-10 sm:py-16">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-br from-[#FBF3E3] to-[#F2E1BC] grid grid-cols-1 lg:grid-cols-2 items-center gap-8 p-8 sm:p-12 lg:p-16"
+          >
+            <div className="text-center lg:text-left">
+              <span className="inline-block text-brand-gold font-bold tracking-[0.3em] uppercase text-[9px] sm:text-[10px] mb-4">
+                Premium Dry Fruit Collection
+              </span>
+              <h1 className="font-serif font-semibold text-brand-green text-3xl sm:text-4xl lg:text-5xl leading-tight mb-4">
+                Healthy Snacking, <br />
+                <span className="text-brand-gold italic">starts here.</span>
+              </h1>
+              <p className="text-brand-green/70 text-sm sm:text-base max-w-md mx-auto lg:mx-0 mb-8">
+                Hand-picked almonds, cashews, dates and spices — sourced with care, packed fresh, delivered pan-India since 1996.
+              </p>
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                <Link
+                  to="/shop"
+                  className="bg-brand-green text-white px-8 py-4 font-bold uppercase text-[10px] tracking-[0.3em] hover:bg-brand-gold transition-colors"
+                >
+                  Shop the Catalog
+                </Link>
+                <a
+                  href="https://wa.me/917054578781?text=Hi%2C%20I%27m%20interested%20in%20placing%20a%20bulk%20order."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="border border-brand-green text-brand-green px-8 py-4 font-bold uppercase text-[10px] tracking-[0.3em] hover:bg-brand-green hover:text-white transition-colors"
+                >
+                  Bulk Orders
+                </a>
+              </div>
+            </div>
+            <div className="relative flex justify-center lg:justify-end">
+              <img
+                src="/products/combo-almonds-cashews.jpg"
+                alt="Moon dry fruits combo"
+                className="w-full max-w-[280px] sm:max-w-sm object-contain drop-shadow-2xl"
+                referrerPolicy="no-referrer"
+              />
             </div>
           </motion.div>
-        </div>
-
-        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 text-brand-green animate-bounce hidden md:block">
-          <ChevronDown size={32} strokeWidth={1} />
         </div>
       </section>
 
