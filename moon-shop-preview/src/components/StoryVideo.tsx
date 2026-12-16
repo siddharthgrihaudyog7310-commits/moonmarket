@@ -1,17 +1,4 @@
-import { useRef, useState } from 'react';
-import { Play } from 'lucide-react';
-
 export default function StoryVideo() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-
-  const handlePlay = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.play();
-    setIsPlaying(true);
-  };
-
   return (
     <section className="bg-brand-cream py-24 lg:py-32">
       <div className="max-w-[1400px] mx-auto px-6 sm:px-8">
@@ -31,26 +18,14 @@ export default function StoryVideo() {
 
           <div className="relative mx-auto w-full max-w-[380px] aspect-[9/16] bg-black shadow-2xl overflow-hidden">
             <video
-              ref={videoRef}
               src="/videos/our-story.mp4"
               poster="/videos/our-story-poster.jpg"
-              controls={isPlaying}
+              autoPlay
+              muted
+              loop
               playsInline
               className="w-full h-full object-cover"
-              onPause={() => setIsPlaying(false)}
-              onEnded={() => setIsPlaying(false)}
             />
-            {!isPlaying && (
-              <button
-                onClick={handlePlay}
-                aria-label="Play video"
-                className="absolute inset-0 flex items-center justify-center bg-black/20 hover:bg-black/30 transition-colors"
-              >
-                <span className="w-20 h-20 rounded-full bg-white/90 flex items-center justify-center shadow-xl">
-                  <Play size={28} className="text-brand-green ml-1" fill="currentColor" />
-                </span>
-              </button>
-            )}
           </div>
         </div>
       </div>
