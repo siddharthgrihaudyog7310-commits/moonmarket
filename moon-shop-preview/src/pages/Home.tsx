@@ -6,6 +6,7 @@ import ProductCard from '../components/ProductCard';
 import { Product } from '../types';
 import HeroSlideshow from '../components/HeroSlideshow';
 import ErrorBoundary from '../components/ErrorBoundary';
+import IntroSplash from '../components/IntroSplash';
 
 export default function Home({ onAddToCart }: { onAddToCart: (product: Product) => void }) {
   const containerVariants: Variants = {
@@ -30,6 +31,9 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
 
   return (
     <div className="bg-brand-cream min-h-screen">
+      <ErrorBoundary>
+        <IntroSplash />
+      </ErrorBoundary>
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
