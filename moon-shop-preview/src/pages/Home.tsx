@@ -4,12 +4,10 @@ import { Link } from 'react-router-dom';
 import { PRODUCTS, CATEGORIES } from '../data';
 import ProductCard from '../components/ProductCard';
 import { Product } from '../types';
-import Hero3D from '../components/Hero3D';
+import HeroSlideshow from '../components/HeroSlideshow';
 import ErrorBoundary from '../components/ErrorBoundary';
-import { useIsMobile } from '../hooks/useIsMobile';
 
 export default function Home({ onAddToCart }: { onAddToCart: (product: Product) => void }) {
-  const isMobile = useIsMobile();
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
@@ -35,16 +33,9 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          {isMobile ? (
-            <div
-              className="absolute inset-0"
-              style={{ background: 'radial-gradient(circle at 50% 38%, #2D4C38 0%, #1B3022 45%, #0a140d 75%)' }}
-            />
-          ) : (
-            <ErrorBoundary>
-              <Hero3D />
-            </ErrorBoundary>
-          )}
+          <ErrorBoundary>
+            <HeroSlideshow />
+          </ErrorBoundary>
           <div className="absolute inset-0 bg-black/10 pointer-events-none" />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-brand-cream/100 pointer-events-none" />
         </div>
