@@ -106,12 +106,31 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
               </div>
             </div>
             <div className="relative flex justify-center lg:justify-end">
-              <img
-                src="/products/combo-almonds-cashews.png"
-                alt="Moon dry fruits combo"
-                className="w-full max-w-[280px] sm:max-w-sm object-contain drop-shadow-2xl"
-                referrerPolicy="no-referrer"
-              />
+              <div className="w-full max-w-[280px] sm:max-w-sm border border-brand-gold/40 bg-white/40 backdrop-blur-sm rounded-2xl px-6 py-8 sm:px-8 sm:py-10">
+                <div className="flex items-center justify-center gap-3 mb-8">
+                  <span className="h-px w-8 bg-brand-gold/60" />
+                  <span className="text-brand-gold text-[9px] font-bold uppercase tracking-[0.3em]">Why Moon</span>
+                  <span className="h-px w-8 bg-brand-gold/60" />
+                </div>
+                <div className="grid grid-cols-2 gap-x-6 gap-y-8 text-center">
+                  <div>
+                    <p className="font-serif italic text-brand-green text-3xl sm:text-4xl">1996</p>
+                    <p className="mt-1 text-brand-green/70 text-[9px] font-bold uppercase tracking-[0.2em]">Est. Since</p>
+                  </div>
+                  <div>
+                    <p className="font-serif italic text-brand-green text-3xl sm:text-4xl">27+</p>
+                    <p className="mt-1 text-brand-green/70 text-[9px] font-bold uppercase tracking-[0.2em]">Products</p>
+                  </div>
+                  <div>
+                    <p className="font-serif italic text-brand-green text-3xl sm:text-4xl">100%</p>
+                    <p className="mt-1 text-brand-green/70 text-[9px] font-bold uppercase tracking-[0.2em]">Natural</p>
+                  </div>
+                  <div>
+                    <p className="font-serif italic text-brand-green text-3xl sm:text-4xl">Pan</p>
+                    <p className="mt-1 text-brand-green/70 text-[9px] font-bold uppercase tracking-[0.2em]">India Delivery</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </motion.div>
         </div>
