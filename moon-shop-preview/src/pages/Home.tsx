@@ -1,34 +1,13 @@
-import { motion, Variants } from 'motion/react';
-import { ArrowRight, MessageCircle, ShieldCheck, Truck, RefreshCcw } from 'lucide-react';
+import { motion } from 'motion/react';
+import { MessageCircle, ShieldCheck, Truck, RefreshCcw } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PRODUCTS, CATEGORIES } from '../data';
-import ProductCard from '../components/ProductCard';
 import { Product } from '../types';
 import ErrorBoundary from '../components/ErrorBoundary';
 import IntroSplash from '../components/IntroSplash';
 import StoryVideo from '../components/StoryVideo';
 
 export default function Home({ onAddToCart }: { onAddToCart: (product: Product) => void }) {
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.3
-      }
-    }
-  };
-
-  const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: { type: 'spring', damping: 20, stiffness: 100 }
-    }
-  };
-
   return (
     <div className="bg-brand-cream min-h-screen">
       <ErrorBoundary>
@@ -224,59 +203,6 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
                 Discover the Collection
               </Link>
             </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Product Grid Section */}
-      <section className="bg-white py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 sm:px-8 mb-24 lg:mb-32">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-end">
-            <div>
-              <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="inline-block mb-6"
-              >
-                <span className="text-brand-gold text-[10px] md:text-[11px] uppercase tracking-[0.6em] font-black">Signature Selections</span>
-              </motion.div>
-              <h2 className="text-4xl md:text-6xl font-serif italic text-brand-green mt-4 leading-tight">Seasonal Jewels</h2>
-            </div>
-            <div className="lg:pl-20 border-l border-brand-green/5">
-              <p className="text-brand-green/70 font-normal text-base md:text-lg leading-relaxed">
-                Our collectors travel across the sub-continent to secure the first harvest of each season. This carousel represents the absolute peak of current variety.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="max-w-[1400px] mx-auto px-6 sm:px-8">
-          <motion.div 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={containerVariants}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 lg:gap-x-12 gap-y-16 lg:gap-y-24"
-          >
-            {PRODUCTS.filter(p => p.isBestseller).slice(0, 4).map(product => (
-              <motion.div key={product.id} variants={itemVariants}>
-                <ProductCard 
-                  product={product} 
-                  onAddToCart={onAddToCart} 
-                />
-              </motion.div>
-            ))}
-          </motion.div>
-
-          <div className="mt-16 text-center">
-            <Link to="/shop" className="group inline-flex items-center space-x-8 text-[11px] font-black text-brand-green uppercase tracking-[0.6em] transition-all">
-              <span className="group-hover:text-brand-gold transition-colors">Enter the Full Vault</span>
-              <div className="flex items-center">
-                <div className="w-16 h-[1.5px] bg-brand-gold group-hover:w-24 transition-all duration-700 ease-in-out" />
-                <ArrowRight size={18} className="text-brand-gold -ml-1 group-hover:translate-x-2 transition-transform duration-500" />
-              </div>
-            </Link>
           </div>
         </div>
       </section>
