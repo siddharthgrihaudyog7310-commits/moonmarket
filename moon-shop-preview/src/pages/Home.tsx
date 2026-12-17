@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { MessageCircle, ShieldCheck, Truck, RefreshCcw } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PRODUCTS, CATEGORIES } from '../data';
 import { Product } from '../types';
@@ -48,26 +48,29 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
       </div>
 
       {/* Hero Banner */}
-      <section className="bg-brand-cream py-10 sm:py-16">
+      <section className="bg-brand-cream py-14 sm:py-20">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-br from-[#FBF3E3] to-[#F2E1BC] grid grid-cols-1 lg:grid-cols-2 items-center gap-8 p-8 sm:p-12 lg:p-16"
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="grid grid-cols-1 lg:grid-cols-12 border-t border-b border-brand-green/15"
           >
-            <div className="text-center lg:text-left">
-              <span className="inline-block text-brand-gold font-bold tracking-[0.3em] uppercase text-[9px] sm:text-[10px] mb-4">
-                Premium Dry Fruit Collection
-              </span>
-              <h1 className="font-serif font-semibold text-brand-green text-3xl sm:text-4xl lg:text-5xl leading-tight mb-4">
-                Healthy Snacking, <br />
-                <span className="text-brand-gold italic">starts here.</span>
+            <div className="lg:col-span-7 py-10 lg:py-16 lg:pr-16">
+              <div className="flex items-center gap-3 mb-6">
+                <span className="text-brand-gold font-mono text-xs tracking-wider">01</span>
+                <span className="h-px flex-1 max-w-12 bg-brand-green/15" />
+                <span className="text-brand-green/50 font-bold tracking-[0.3em] uppercase text-[10px]">
+                  Est. 1996 — Lucknow
+                </span>
+              </div>
+              <h1 className="font-serif font-semibold text-brand-green text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mb-6">
+                Healthy snacking starts here.
               </h1>
-              <p className="text-brand-green/70 text-sm sm:text-base max-w-md mx-auto lg:mx-0 mb-8">
-                Hand-picked almonds, cashews, dates and spices — sourced with care, packed fresh, delivered pan-India since 1996.
+              <p className="text-brand-green/70 text-sm sm:text-base max-w-md mb-10">
+                Hand-picked almonds, cashews, dates and spices — sourced with care, packed fresh, delivered pan-India.
               </p>
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+              <div className="flex flex-wrap items-center gap-4">
                 <Link
                   to="/shop"
                   className="bg-brand-green text-white px-8 py-4 font-bold uppercase text-[10px] tracking-[0.3em] hover:bg-brand-gold transition-colors"
@@ -84,22 +87,20 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
                 </a>
               </div>
             </div>
-            <div className="relative flex justify-center lg:justify-end">
-              <div className="w-full max-w-[280px] sm:max-w-sm border border-brand-gold/40 bg-white/40 backdrop-blur-sm rounded-2xl px-8 py-10 sm:px-10 sm:py-12 space-y-8">
-                {[
-                  { icon: ShieldCheck, title: 'Obsessive Quality', desc: 'Hand-inspected harvest' },
-                  { icon: Truck, title: 'Direct Transit', desc: 'Farm to your table' },
-                  { icon: RefreshCcw, title: 'Purity Promise', desc: 'No additives, ever' },
-                ].map((item) => (
-                  <div key={item.title} className="flex items-center gap-4">
-                    <item.icon size={22} className="text-brand-gold shrink-0" strokeWidth={1.5} />
-                    <div>
-                      <p className="text-brand-green font-bold uppercase text-xs tracking-[0.15em]">{item.title}</p>
-                      <p className="text-brand-green/60 text-xs">{item.desc}</p>
-                    </div>
+            <div className="lg:col-span-5 lg:border-l border-brand-green/15 lg:pl-16 py-10 lg:py-16 flex flex-col justify-center gap-8">
+              {[
+                { n: '02', title: 'Obsessive Quality', desc: 'Every batch hand-inspected before it ships.' },
+                { n: '03', title: 'Direct Transit', desc: 'Packed at source, shipped straight to your door.' },
+                { n: '04', title: 'Purity Promise', desc: 'No additives, no shortcuts — ever.' },
+              ].map((item) => (
+                <div key={item.n} className="flex gap-5">
+                  <span className="text-brand-gold font-mono text-xs tracking-wider pt-1">{item.n}</span>
+                  <div className="border-l border-brand-green/15 pl-5">
+                    <p className="text-brand-green font-bold uppercase text-xs tracking-[0.15em] mb-1">{item.title}</p>
+                    <p className="text-brand-green/60 text-sm">{item.desc}</p>
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
           </motion.div>
         </div>
