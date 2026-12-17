@@ -57,24 +57,14 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
     <div className="bg-brand-cream min-h-screen pt-32 pb-24">
       <div className="max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12">
         {/* Top bar */}
-        <div className="flex flex-col md:flex-row justify-between items-end md:items-center mb-16 pb-10 border-b border-brand-green/10">
-          <div className="space-y-4 mb-8 md:mb-0">
-            <div className="flex items-center space-x-4">
-              <div className="w-10 h-px bg-brand-gold opacity-50" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.5em] text-brand-gold">Curated Collection</span>
-            </div>
-            <h1 className="text-4xl lg:text-5xl font-serif italic text-brand-green leading-none tracking-tight">Artisanal Freshness <br className="hidden md:block" /> Catalog</h1>
+        <div className="flex flex-col md:flex-row justify-between items-end md:items-center gap-6 mb-12 pb-8 border-b border-brand-green/15">
+          <div className="flex items-center gap-3">
+            <span className="text-brand-gold font-mono text-xs tracking-wider">01</span>
+            <h1 className="font-serif font-semibold text-brand-green text-3xl lg:text-4xl">Shop</h1>
           </div>
-          
+
           <div className="flex flex-wrap items-center gap-8 text-[10px] font-bold uppercase tracking-[0.2em] text-brand-green/40">
-            <div className="flex items-center space-x-2">
-              <span className="text-brand-gold font-bold">●</span>
-              <span>Inventory Status: Active</span>
-            </div>
-            <div className="flex items-center space-x-2">
-              <span className="text-brand-gold font-bold">●</span>
-              <span>Harvest Count: {filteredProducts.length}</span>
-            </div>
+            <span>{filteredProducts.length} Products</span>
             <div className="relative" onMouseLeave={() => setIsSortOpen(false)}>
               <button
                 onClick={() => setIsSortOpen((v) => !v)}
@@ -110,9 +100,8 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
           <aside className="lg:w-72 shrink-0 space-y-12">
             {/* Category Navigation */}
             <div>
-              <div className="mb-6 pb-5 border-b border-brand-green/5">
-                <span className="text-[9px] font-bold uppercase tracking-[0.4em] text-brand-gold block mb-1">Navigation</span>
-                <h3 className="text-3xl font-serif italic text-brand-green tracking-tight">Collections</h3>
+              <div className="mb-6 pb-5 border-b border-brand-green/15">
+                <h3 className="font-serif font-semibold text-brand-green text-xl">Categories</h3>
               </div>
               <div className="space-y-3">
                 <button 
@@ -143,9 +132,8 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
 
             {/* Price Filter */}
             <div>
-              <div className="mb-6 pb-5 border-b border-brand-green/5">
-                <span className="text-[9px] font-bold uppercase tracking-[0.4em] text-brand-gold block mb-1">Economy</span>
-                <h3 className="text-3xl font-serif italic text-brand-green tracking-tight">Investment</h3>
+              <div className="mb-6 pb-5 border-b border-brand-green/15">
+                <h3 className="font-serif font-semibold text-brand-green text-xl">Price</h3>
               </div>
               <div className="space-y-8">
                 <div className="relative pt-4">
