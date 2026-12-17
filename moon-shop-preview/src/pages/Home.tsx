@@ -106,40 +106,39 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
         </div>
       </section>
 
-      {/* Categories Horizontal Scroll/Grid Section */}
-      <section className="py-24 lg:py-32 bg-brand-cream/30 overflow-hidden">
-        <div className="max-w-[1400px] mx-auto px-6 sm:px-8 mb-16 text-center">
-          <span className="text-brand-gold text-[10px] font-bold uppercase tracking-[0.4em] block mb-4">The Collection</span>
-          <h2 className="text-4xl md:text-5xl lg:text-7xl font-serif font-medium italic text-brand-green">Moon Selection</h2>
-          <div className="w-16 h-[2px] bg-brand-gold mx-auto mt-8" />
-        </div>
+      {/* Shop by Category Section */}
+      <section className="py-20 lg:py-28 bg-brand-cream">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
+          <div className="flex items-end justify-between gap-6 border-b border-brand-green/15 pb-6 mb-2">
+            <div className="flex items-center gap-3">
+              <span className="text-brand-gold font-mono text-xs tracking-wider">02</span>
+              <h2 className="font-serif font-semibold text-brand-green text-2xl sm:text-3xl">Shop by Category</h2>
+            </div>
+            <Link
+              to="/shop"
+              className="hidden sm:inline text-brand-green/60 hover:text-brand-gold text-[10px] font-bold uppercase tracking-[0.3em] transition-colors"
+            >
+              View All
+            </Link>
+          </div>
 
-        <div className="max-w-[1400px] mx-auto px-6 sm:px-8">
-          <div className="flex flex-wrap justify-center gap-10 md:gap-14 lg:gap-20">
-            {CATEGORIES.map((cat, idx) => (
-              <motion.div
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-t border-l border-brand-green/15">
+            {CATEGORIES.map((cat) => (
+              <Link
                 key={cat.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.05 }}
-                className="group cursor-pointer"
+                to={`/shop?category=${cat.name}`}
+                className="group border-r border-b border-brand-green/15 p-6 sm:p-8 flex flex-col items-center gap-4 hover:bg-white transition-colors"
               >
-                <Link to={`/shop?category=${cat.name}`} className="block w-32 md:w-40 lg:w-44">
-                  <div className="relative aspect-square overflow-hidden mb-5 bg-white shadow-[0_15px_35px_rgba(0,0,0,0.05)] rounded-full border-2 border-white group-hover:border-brand-gold transition-all duration-700 p-6">
-                    <img
-                      src={cat.image}
-                      alt={cat.name}
-                      className="w-full h-full object-contain group-hover:scale-110 transition-all duration-1000"
-                      referrerPolicy="no-referrer"
-                    />
-                    <div className="absolute inset-0 bg-brand-green/10 group-hover:bg-transparent transition-colors duration-500" />
-                  </div>
-                  <h4 className="text-[10px] md:text-[11px] font-bold uppercase tracking-[0.3em] text-center text-brand-green/80 group-hover:text-brand-gold transition-colors">
-                    {cat.name}
-                  </h4>
-                </Link>
-              </motion.div>
+                <img
+                  src={cat.image}
+                  alt={cat.name}
+                  className="w-16 h-16 sm:w-20 sm:h-20 object-contain group-hover:scale-105 transition-transform duration-500"
+                  referrerPolicy="no-referrer"
+                />
+                <span className="text-brand-green/80 group-hover:text-brand-gold text-[10px] font-bold uppercase tracking-wider text-center leading-tight transition-colors">
+                  {cat.name}
+                </span>
+              </Link>
             ))}
           </div>
         </div>
