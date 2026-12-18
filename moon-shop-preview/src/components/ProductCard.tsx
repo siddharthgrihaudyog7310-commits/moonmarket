@@ -4,20 +4,26 @@ import { Product } from '../types';
 
 interface ProductCardProps {
   product: Product;
+  index?: number;
   onAddToCart: (product: Product) => void;
 }
 
-export default function ProductCard({ product, onAddToCart }: ProductCardProps) {
+export default function ProductCard({ product, index, onAddToCart }: ProductCardProps) {
   return (
-    <div className="group flex flex-col h-full">
-      <div className="relative aspect-square rounded-2xl bg-brand-cream/60 overflow-hidden border border-brand-green/10">
+    <div className="group relative flex flex-col h-full border border-brand-green/12 hover:border-brand-green/35 transition-colors bg-brand-cream">
+      <div className="relative aspect-square bg-brand-cream/50 overflow-hidden border-b border-brand-green/12">
+        {typeof index === 'number' && (
+          <span className="absolute top-0 left-0 font-mono text-[10px] text-brand-green/30 px-2.5 py-2 z-10">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+        )}
         {product.isBestseller && (
-          <span className="absolute top-3 left-3 bg-white/90 text-brand-green text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full z-10 shadow-sm">
+          <span className="absolute top-2.5 right-2.5 border border-brand-gold/40 text-brand-gold text-[8px] font-bold uppercase tracking-wider px-2 py-1 z-10">
             Bestseller
           </span>
         )}
 
-        <Link to={`/product/${product.id}`} className="block h-full p-8">
+        <Link to={`/product/${product.id}`} className="block h-full p-10">
           <img
             src={product.image}
             alt={product.name}
@@ -25,31 +31,32 @@ export default function ProductCard({ product, onAddToCart }: ProductCardProps) 
             referrerPolicy="no-referrer"
           />
         </Link>
-
-        <button
-          onClick={() => onAddToCart(product)}
-          id={`add-to-cart-${product.id}`}
-          aria-label={`Add ${product.name} to cart`}
-          className="absolute bottom-3 right-3 z-10 w-10 h-10 rounded-full bg-brand-green text-white flex items-center justify-center shadow-md hover:bg-brand-gold transition-colors"
-        >
-          <Plus size={18} strokeWidth={2.5} />
-        </button>
       </div>
 
-      <div className="pt-4 flex flex-col flex-grow">
-        <span className="text-[10px] font-semibold uppercase tracking-wider text-brand-green/40 mb-1">
+      <div className="p-4 flex flex-col flex-grow">
+        <span className="text-[9px] font-semibold uppercase tracking-wider text-brand-green/40 mb-1.5">
           {product.category}
         </span>
         <Link to={`/product/${product.id}`}>
-          <h3 className="text-sm font-sans font-semibold text-brand-green group-hover:text-brand-gold transition-colors leading-snug line-clamp-2 mb-2">
+          <h3 className="text-sm font-sans font-semibold text-brand-green group-hover:text-brand-gold transition-colors leading-snug line-clamp-2 mb-3">
             {product.name}
           </h3>
         </Link>
-        <div className="mt-auto flex items-baseline gap-2">
-          <span className="text-lg font-sans font-bold text-brand-green tracking-tight">₹{product.price}</span>
-          {product.originalPrice && (
-            <span className="text-xs text-brand-green/30 line-through font-medium">₹{product.originalPrice}</span>
-          )}
+        <div className="mt-auto flex items-end justify-between gap-2">
+          <div className="flex items-baseline gap-2">
+            <span className="text-base font-sans font-bold text-brand-green tracking-tight">₹{product.price}</span>
+            {product.originalPrice && (
+              <span className="text-xs text-brand-green/30 line-through font-medium">₹{product.originalPrice}</span>
+            )}
+          </div>
+          <button
+            onClick={() => onAddToCart(product)}
+            id={`add-to-cart-${product.id}`}
+            aria-label={`Add ${product.name} to cart`}
+            className="w-8 h-8 shrink-0 flex items-center justify-center border border-brand-green/20 text-brand-green hover:bg-brand-green hover:text-white hover:border-brand-green transition-colors"
+          >
+            <Plus size={14} strokeWidth={2.5} />
+          </button>
         </div>
       </div>
     </div>

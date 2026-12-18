@@ -100,65 +100,62 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
           <aside className="lg:w-72 shrink-0 space-y-12">
             {/* Category Navigation */}
             <div>
-              <div className="mb-6 pb-5 border-b border-brand-green/15">
+              <div className="flex items-center gap-3 mb-5">
+                <span className="text-brand-gold font-mono text-xs tracking-wider">02</span>
                 <h3 className="font-serif font-semibold text-brand-green text-xl">Categories</h3>
               </div>
-              <div className="space-y-3">
-                <button 
+              <div className="border-t border-brand-green/15">
+                <button
                   onClick={() => setSearchParams({})}
-                  className={`group w-full text-left flex items-center space-x-6 py-1 transition-all ${activeCategory === 'All' ? 'text-brand-green' : 'text-brand-green/40 hover:text-brand-green'}`}
+                  className={`group w-full flex items-center justify-between gap-4 py-3 border-b border-brand-green/10 text-left transition-colors ${activeCategory === 'All' ? 'text-brand-green' : 'text-brand-green/45 hover:text-brand-green'}`}
                 >
-                  <div className="relative flex items-center justify-center w-4 h-4">
-                    <div className={`absolute inset-0 rounded-full border border-brand-gold/30 transition-all duration-700 ${activeCategory === 'All' ? 'scale-125 opacity-100' : 'scale-75 opacity-0'}`} />
-                    <div className={`w-1.5 h-1.5 rounded-full transition-all duration-500 ${activeCategory === 'All' ? 'bg-brand-gold scale-125' : 'bg-brand-green/10 group-hover:bg-brand-gold/50'}`} />
-                  </div>
-                  <span className={`text-[12px] font-bold uppercase tracking-[0.2em] transition-all ${activeCategory === 'All' ? 'translate-x-1' : ''}`}>All Offerings</span>
+                  <span className="flex items-center gap-3">
+                    <span className={`block w-[3px] self-stretch -my-3 transition-colors ${activeCategory === 'All' ? 'bg-brand-gold' : 'bg-transparent'}`} />
+                    <span className="text-[12px] font-bold uppercase tracking-[0.15em]">All Offerings</span>
+                  </span>
+                  <span className="font-mono text-[10px] text-brand-green/30">{PRODUCTS.length}</span>
                 </button>
-                {CATEGORIES.map(cat => (
-                  <button 
-                    key={cat.name}
-                    onClick={() => setSearchParams({ category: cat.name })}
-                    className={`group w-full text-left flex items-center space-x-6 py-1 transition-all ${activeCategory === cat.name ? 'text-brand-green' : 'text-brand-green/40 hover:text-brand-green'}`}
-                  >
-                    <div className="relative flex items-center justify-center w-4 h-4">
-                      <div className={`absolute inset-0 rounded-full border border-brand-gold/30 transition-all duration-700 ${activeCategory === cat.name ? 'scale-125 opacity-100' : 'scale-75 opacity-0'}`} />
-                      <div className={`w-1.5 h-1.5 rounded-full transition-all duration-500 ${activeCategory === cat.name ? 'bg-brand-gold scale-125' : 'bg-brand-green/10 group-hover:bg-brand-gold/50'}`} />
-                    </div>
-                    <span className={`text-[12px] font-bold uppercase tracking-[0.2em] transition-all ${activeCategory === cat.name ? 'translate-x-1' : ''}`}>{cat.name}</span>
-                  </button>
-                ))}
+                {CATEGORIES.map(cat => {
+                  const count = PRODUCTS.filter((p) => p.category === cat.name).length;
+                  return (
+                    <button
+                      key={cat.name}
+                      onClick={() => setSearchParams({ category: cat.name })}
+                      className={`group w-full flex items-center justify-between gap-4 py-3 border-b border-brand-green/10 text-left transition-colors ${activeCategory === cat.name ? 'text-brand-green' : 'text-brand-green/45 hover:text-brand-green'}`}
+                    >
+                      <span className="flex items-center gap-3">
+                        <span className={`block w-[3px] self-stretch -my-3 transition-colors ${activeCategory === cat.name ? 'bg-brand-gold' : 'bg-transparent'}`} />
+                        <span className="text-[12px] font-bold uppercase tracking-[0.15em]">{cat.name}</span>
+                      </span>
+                      <span className="font-mono text-[10px] text-brand-green/30">{count}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
             {/* Price Filter */}
             <div>
-              <div className="mb-6 pb-5 border-b border-brand-green/15">
+              <div className="flex items-center gap-3 mb-5">
+                <span className="text-brand-gold font-mono text-xs tracking-wider">03</span>
                 <h3 className="font-serif font-semibold text-brand-green text-xl">Price</h3>
               </div>
-              <div className="space-y-8">
-                <div className="relative pt-4">
-                  <input
-                    type="range"
-                    min="0"
-                    max={MAX_PRICE}
-                    value={priceRange[1]}
-                    onChange={(e) => setPriceRange([0, parseInt(e.target.value)])}
-                    style={{
-                      background: `linear-gradient(to right, #B58452 ${(priceRange[1] / MAX_PRICE) * 100}%, rgba(27, 48, 34, 0.05) ${(priceRange[1] / MAX_PRICE) * 100}%)`
-                    }}
-                    className="w-full h-[1px] appearance-none cursor-pointer accent-brand-gold [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-brand-gold [&::-webkit-slider-thumb]:shadow-[0_0_0_6px_rgba(181,132,82,0.1)] [&::-webkit-slider-thumb]:hover:shadow-[0_0_0_10px_rgba(181,132,82,0.15)] transition-all"
-                  />
+              <div className="border-t border-brand-green/15 pt-6 space-y-5">
+                <div className="flex items-baseline justify-between font-mono text-xs text-brand-green/40">
+                  <span>₹0</span>
+                  <span>Up to ₹{priceRange[1]}</span>
                 </div>
-                <div className="flex justify-between items-end">
-                  <div className="space-y-1">
-                    <span className="text-[8px] font-black uppercase tracking-[0.2em] text-brand-green/20">Up To</span>
-                    <div className="flex items-baseline space-x-1">
-                      <span className="text-[14px] font-bold text-brand-green/40">₹</span>
-                      <span className="text-4xl font-serif font-medium text-brand-green tabular-nums">{priceRange[1]}</span>
-                    </div>
-                  </div>
-                  <div className="w-10 h-px bg-brand-green/5 mb-2" />
-                </div>
+                <input
+                  type="range"
+                  min="0"
+                  max={MAX_PRICE}
+                  value={priceRange[1]}
+                  onChange={(e) => setPriceRange([0, parseInt(e.target.value)])}
+                  style={{
+                    background: `linear-gradient(to right, #1B3022 ${(priceRange[1] / MAX_PRICE) * 100}%, rgba(27, 48, 34, 0.1) ${(priceRange[1] / MAX_PRICE) * 100}%)`
+                  }}
+                  className="w-full h-[2px] appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:rounded-none [&::-webkit-slider-thumb]:bg-brand-gold [&::-webkit-slider-thumb]:cursor-pointer"
+                />
               </div>
             </div>
           </aside>
@@ -183,8 +180,8 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
               </div>
             )}
             {filteredProducts.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 lg:gap-x-12 gap-y-16 lg:gap-y-24">
-                {filteredProducts.map(product => (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+                {filteredProducts.map((product, idx) => (
                   <motion.div
                     layout
                     initial={{ opacity: 0 }}
@@ -194,17 +191,18 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
                   >
                     <ProductCard
                       product={product}
+                      index={idx}
                       onAddToCart={onAddToCart}
                     />
                   </motion.div>
                 ))}
               </div>
             ) : (
-              <div className="bg-white border border-brand-green/5 p-20 text-center">
+              <div className="border border-brand-green/15 p-20 text-center">
                 {categoryIsEmpty ? (
                   <>
-                    <p className="text-brand-green/40 font-serif italic text-2xl">This collection is coming soon.</p>
-                    <p className="mt-4 text-brand-green/40 text-xs font-medium">
+                    <p className="font-serif font-semibold text-brand-green text-2xl">This collection is coming soon.</p>
+                    <p className="mt-4 text-brand-green/50 text-xs font-medium">
                       We're preparing this range — message us on{' '}
                       <a href="https://wa.me/917054578781" target="_blank" rel="noopener noreferrer" className="text-brand-gold underline">
                         WhatsApp
@@ -214,7 +212,7 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
                   </>
                 ) : (
                   <>
-                    <p className="text-brand-green/40 font-serif italic text-2xl">No items match your refined selection.</p>
+                    <p className="font-serif font-semibold text-brand-green text-2xl">No items match your refined selection.</p>
                     <button
                       onClick={() => {
                         setPriceRange([0, MAX_PRICE]);
