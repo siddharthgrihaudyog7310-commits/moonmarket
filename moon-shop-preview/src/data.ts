@@ -412,10 +412,10 @@ export function imageFor(product: Product, weight?: string): string {
 }
 
 export const CATEGORIES = [
-  { name: 'Combos', image: '/products/combo-almonds-cashews.png' },
-  { name: 'Dry Fruits', image: '/products/almonds-250g.png' },
-  { name: 'Dry Dates', image: '/products/dry-dates.png' },
   { name: 'Whole Spices', image: '/products/jeera-100g.png' },
   { name: 'Seeds', image: '/products/pumpkin-seeds-100g.png' },
+  { name: 'Dry Fruits', image: '/products/almonds-250g.png' },
   { name: 'Speciality Flours', image: '/products/kuttu-atta.png' },
+  { name: 'Dry Dates', image: '/products/dry-dates.png' },
+  { name: 'Combos', image: '/products/combo-almonds-cashews.png' },
 ];
