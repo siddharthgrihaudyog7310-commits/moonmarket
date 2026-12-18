@@ -106,24 +106,35 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-t border-l border-brand-green/15">
-            {CATEGORIES.map((cat) => (
-              <Link
-                key={cat.name}
-                to={`/shop?category=${cat.name}`}
-                className="group border-r border-b border-brand-green/15 p-6 sm:p-8 flex flex-col items-center gap-4 hover:bg-white transition-colors"
-              >
-                <img
-                  src={cat.image}
-                  alt={cat.name}
-                  className="w-16 h-16 sm:w-20 sm:h-20 object-contain group-hover:scale-105 transition-transform duration-500"
-                  referrerPolicy="no-referrer"
-                />
-                <span className="text-brand-green/80 group-hover:text-brand-gold text-[10px] font-bold uppercase tracking-wider text-center leading-tight transition-colors">
-                  {cat.name}
-                </span>
-              </Link>
-            ))}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6">
+            {CATEGORIES.map((cat, idx) => {
+              const palette = [
+                '#F3E4C0', // gold sand
+                '#F0D9C7', // peach
+                '#E6CFD6', // rose
+                '#DCE3C8', // sage
+                '#F1E3A8', // mustard
+                '#D8E2E0', // seafoam
+              ];
+              return (
+                <Link
+                  key={cat.name}
+                  to={`/shop?category=${cat.name}`}
+                  className="group rounded-2xl p-6 sm:p-8 flex flex-col items-center gap-4 transition-transform duration-300 hover:-translate-y-1"
+                  style={{ backgroundColor: palette[idx % palette.length] }}
+                >
+                  <img
+                    src={cat.image}
+                    alt={cat.name}
+                    className="w-16 h-16 sm:w-20 sm:h-20 object-contain group-hover:scale-105 transition-transform duration-500"
+                    referrerPolicy="no-referrer"
+                  />
+                  <span className="text-brand-green text-[10px] font-bold uppercase tracking-wider text-center leading-tight">
+                    {cat.name}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
