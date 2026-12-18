@@ -91,7 +91,7 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
       </section>
 
       {/* Shop by Category Section */}
-      <section className="py-20 lg:py-28 bg-brand-cream">
+      <section className="pt-20 lg:pt-28 bg-brand-cream">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
           <div className="flex items-end justify-between gap-6 border-b border-brand-green/15 pb-6 mb-2">
             <div className="flex items-center gap-3">
