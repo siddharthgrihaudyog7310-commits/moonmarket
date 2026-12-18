@@ -130,67 +130,6 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
 
       <StoryVideo />
 
-      {/* Brand Elevation Section */}
-      <section className="bg-brand-green py-32 lg:py-48 overflow-hidden relative">
-        <div className="absolute inset-0 opacity-40">
-          <img
-            src="/products/jeera-250g.png"
-            className="w-full h-full object-cover scale-110 blur-sm"
-            alt=""
-            referrerPolicy="no-referrer"
-          />
-          <div className="absolute inset-0 bg-brand-green/80 mix-blend-multiply" />
-        </div>
-        <div className="max-w-[1400px] mx-auto px-6 sm:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-32 items-center">
-            <motion.div 
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1 }}
-              className="order-2 lg:order-1"
-            >
-               <div className="aspect-[16/9] bg-black/40 backdrop-blur-3xl border border-white/10 relative group overflow-hidden shadow-2xl rounded-sm">
-                 <div className="absolute inset-0 bg-gradient-to-br from-brand-gold/20 via-transparent to-brand-green/40 z-10 opacity-30 mix-blend-overlay" />
-                 <img
-                    src="/products/combo-almonds-cashews.png"
-                    className="w-full h-full object-contain p-8 bg-white group-hover:scale-105 transition-transform duration-1000 ease-out"
-                    alt="Premium Selection"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute inset-0 bg-brand-green/10 group-hover:bg-transparent transition-all duration-700 z-10" />
-                  
-                  {/* Subtle shimmer effect without the redundant text box since the image already contains it */}
-                  <div className="absolute inset-0 pointer-events-none overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent translate-x-[-100%] group-hover:animate-[shimmer_3s_infinite]" />
-                  </div>
-               </div>
-            </motion.div>
-            <motion.div 
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1 }}
-              className="order-1 lg:order-2 space-y-10"
-            >
-              <div className="space-y-4">
-                <span className="text-brand-gold text-[10px] font-black uppercase tracking-[0.8em] block">The Moon Presence</span>
-                <h2 className="text-5xl md:text-7xl font-serif italic text-white leading-tight">Elevating Every Culinary Moment</h2>
-              </div>
-              <p className="text-white/80 text-lg leading-relaxed font-normal max-w-lg">
-                Witness the obsession behind the selection. Our hand-selection process ensures that only the most pristine, nutrient-dense dry fruits make it into our signature collections. Every piece is a testament to our commitment to excellence.
-              </p>
-              <Link 
-                to="/shop"
-                className="group relative inline-block bg-white text-brand-green px-12 py-6 rounded-none font-black uppercase text-[10px] tracking-[0.5em] hover:bg-brand-gold hover:text-white transition-all shadow-2xl"
-              >
-                Discover the Collection
-              </Link>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
       {/* Bulk Orders CTA Banner */}
       <section className="bg-brand-green py-16 lg:py-20">
         <div className="max-w-[1400px] mx-auto px-6 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
