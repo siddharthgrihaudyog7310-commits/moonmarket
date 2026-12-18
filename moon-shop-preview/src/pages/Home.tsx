@@ -16,7 +16,7 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
       {/* Trust Stats Bar */}
       <div className="bg-gradient-to-r from-[#CBA253] via-brand-gold to-[#CBA253] text-brand-green text-center py-2.5 px-4 mt-20">
         <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.25em] whitespace-nowrap overflow-x-auto scrollbar-hide">
-          Since 1996 &nbsp;·&nbsp; Hygienically Packed &nbsp;·&nbsp; Pan-India Delivery
+          Hygienically Packed &nbsp;·&nbsp; Pan-India Delivery
         </p>
       </div>
 
@@ -238,8 +238,6 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
               <span>Hygienically Packed</span>
               <span className="opacity-30">/</span>
               <span>Pan-India Delivery</span>
-              <span className="opacity-30">/</span>
-              <span>Since 1996</span>
               <span className="opacity-30">/</span>
             </div>
           ))}

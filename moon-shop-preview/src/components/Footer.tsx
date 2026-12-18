@@ -50,7 +50,7 @@ export default function Footer() {
             </Link>
             <div className="space-y-6">
               <p className="text-brand-cream/60 text-xs md:text-[13px] leading-relaxed max-w-sm font-medium uppercase tracking-[0.2em]">
-                Cultivating excellence since 1996. Sifting through the world's harvest to bring you the pinnacle of artisanal dry fruits and spices.
+                Cultivating excellence. Sifting through the world's harvest to bring you the pinnacle of artisanal dry fruits and spices.
               </p>
               <div className="flex items-center gap-4 text-brand-gold">
                 <div className="h-px w-8 bg-brand-gold/40" />

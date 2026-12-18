@@ -55,7 +55,7 @@ export default function IntroSplash() {
               transition={{ delay: 1.3, duration: 0.8 }}
               className="text-brand-gold text-[10px] font-bold tracking-[0.5em] uppercase mt-8 text-center"
             >
-              Since 1996 · Lucknow
+              Lucknow
             </motion.span>
           </div>
         </motion.div>

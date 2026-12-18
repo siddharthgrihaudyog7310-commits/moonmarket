@@ -5,7 +5,7 @@ export default function About() {
     <InfoPage title="Precision Sourcing" subtitle="Our Provenance">
       <p>
         Moon Spices &amp; Groceries has brought India's finest dry fruits, dry dates, and whole spices from trusted
-        farms to your home since 1996. What started as a single storefront has grown into a name people in and
+        farms to your home. What started as a single storefront has grown into a name people in and
         around Lucknow trust for quality that doesn't cut corners.
       </p>
       <p>
