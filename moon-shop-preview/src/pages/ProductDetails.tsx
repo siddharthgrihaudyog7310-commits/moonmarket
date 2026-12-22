@@ -1,7 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowLeft, ShoppingBag, ShieldCheck, Truck, RefreshCcw, Minus, Plus, ZoomIn, X } from 'lucide-react';
-import { PRODUCTS, priceFor, imageFor } from '../data';
+import { PRODUCTS, priceFor, imageFor, CATEGORY_COLORS } from '../data';
 import { Product } from '../types';
 import { useEffect, useState } from 'react';
 import Accordion from '../components/Accordion';
@@ -105,7 +105,7 @@ export default function ProductDetails({ onAddToCart }: { onAddToCart: (product:
   ];
 
   return (
-    <div className="pt-32 pb-24 bg-white">
+    <div className="pt-32 pb-24 bg-brand-cream">
       <div className="max-w-[1400px] mx-auto px-6 sm:px-8">
         <Link
           to="/shop"
@@ -123,7 +123,8 @@ export default function ProductDetails({ onAddToCart }: { onAddToCart: (product:
           >
             <button
               onClick={() => setIsZoomed(true)}
-              className={`aspect-square w-full border border-brand-green/5 overflow-hidden flex items-center justify-center group relative cursor-zoom-in p-12 ${product.category === 'Whole Spices' ? 'bg-white' : 'bg-[#FBFBFA]'}`}
+              style={{ backgroundColor: CATEGORY_COLORS[product.category] ?? '#F3E4C0' }}
+              className="aspect-square w-full border border-brand-green/5 overflow-hidden flex items-center justify-center group relative cursor-zoom-in p-12"
             >
               {product.isBestseller && (
                 <span className="absolute top-8 left-8 z-10 bg-brand-gold text-white px-4 py-2 text-[9px] font-black uppercase tracking-widest">
@@ -284,7 +285,10 @@ export default function ProductDetails({ onAddToCart }: { onAddToCart: (product:
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {PRODUCTS.filter((p) => p.id !== product.id && p.category === product.category).slice(0, 4).map((p) => (
               <Link key={p.id} to={`/product/${p.id}`} className="group">
-                <div className={`aspect-square border border-brand-green/5 overflow-hidden mb-6 relative p-8 ${product.category === 'Whole Spices' ? 'bg-white' : 'bg-[#FBFBFA]'}`}>
+                <div
+                  style={{ backgroundColor: CATEGORY_COLORS[p.category] ?? '#F3E4C0' }}
+                  className="aspect-square border border-brand-green/5 overflow-hidden mb-6 relative p-8"
+                >
                   <img src={p.image} className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105" alt={p.name} />
                 </div>
                 <h4 className="text-lg font-sans font-semibold text-brand-green group-hover:text-brand-gold transition-colors leading-tight mb-1">{p.name}</h4>

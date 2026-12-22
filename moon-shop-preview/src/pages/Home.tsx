@@ -1,7 +1,7 @@
 import { motion } from 'motion/react';
 import { MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { PRODUCTS, CATEGORIES } from '../data';
+import { PRODUCTS, CATEGORIES, PALETTE } from '../data';
 import { Product } from '../types';
 import ErrorBoundary from '../components/ErrorBoundary';
 import IntroSplash from '../components/IntroSplash';
@@ -48,7 +48,7 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
       </div>
 
       {/* Hero Banner */}
-      <section className="bg-brand-cream py-20 sm:py-28 overflow-hidden">
+      <section className="bg-gradient-to-br from-[#F1E3A8] via-brand-cream to-[#F0D9C7] py-20 sm:py-28 overflow-hidden">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -108,20 +108,12 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6">
             {CATEGORIES.map((cat, idx) => {
-              const palette = [
-                '#F3E4C0', // gold sand
-                '#F0D9C7', // peach
-                '#E6CFD6', // rose
-                '#DCE3C8', // sage
-                '#F1E3A8', // mustard
-                '#D8E2E0', // seafoam
-              ];
               return (
                 <Link
                   key={cat.name}
                   to={`/shop?category=${cat.name}`}
                   className="group rounded-2xl p-6 sm:p-8 flex flex-col items-center gap-4 transition-transform duration-300 hover:-translate-y-1"
-                  style={{ backgroundColor: palette[idx % palette.length] }}
+                  style={{ backgroundColor: PALETTE[idx % PALETTE.length] }}
                 >
                   <img
                     src={cat.image}
@@ -161,7 +153,7 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
       </section>
 
       {/* Spices Section - "Authentic Aromatic Masale" */}
-      <section className="bg-brand-cream/50 py-24 lg:py-32 overflow-hidden">
+      <section className="bg-gradient-to-b from-[#D8E2E0]/40 via-brand-cream to-brand-cream py-24 lg:py-32 overflow-hidden">
         <div className="max-w-[1400px] mx-auto px-6 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
             <div className="space-y-6">
@@ -182,7 +174,10 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
               >
-                <div className="group relative aspect-[4/5] bg-white overflow-hidden mb-8 border border-brand-green/5 shadow-xl p-10">
+                <div
+                  className="group relative aspect-[4/5] overflow-hidden mb-8 border border-brand-green/5 shadow-xl p-10"
+                  style={{ backgroundColor: PALETTE[idx % PALETTE.length] }}
+                >
                   <Link to={`/product/${product.id}`} className="block h-full">
                     <div className="absolute inset-0 bg-brand-green translate-y-full group-hover:translate-y-0 transition-transform duration-700 z-10 opacity-10 pointer-events-none" />
                     <img

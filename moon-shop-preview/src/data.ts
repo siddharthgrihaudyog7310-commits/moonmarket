@@ -476,3 +476,14 @@ export const CATEGORIES = [
   { name: 'Speciality Flours', image: '/products/kuttu-atta.png' },
   { name: 'Combos', image: '/products/combo-almonds-cashews.png' },
 ];
+
+/** Shared pastel palette used to give each category a colorful identity across the site. */
+export const CATEGORY_COLORS: Record<string, string> = {
+  'Whole Spices': '#F1E3A8', // mustard
+  'Seeds': '#DCE3C8', // sage
+  'Dry Fruits': '#F0D9C7', // peach
+  'Speciality Flours': '#F3E4C0', // gold sand
+  'Combos': '#E6CFD6', // rose
+};
+
+export const PALETTE = ['#F3E4C0', '#F0D9C7', '#E6CFD6', '#DCE3C8', '#F1E3A8', '#D8E2E0'];

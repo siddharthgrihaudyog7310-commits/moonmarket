@@ -1,6 +1,6 @@
 export default function StoryVideo() {
   return (
-    <section className="bg-brand-cream py-24 lg:py-32">
+    <section className="bg-gradient-to-br from-[#E6CFD6]/50 via-brand-cream to-[#DCE3C8]/50 py-24 lg:py-32">
       <div className="max-w-[1400px] mx-auto px-6 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
           <div className="space-y-6 text-center lg:text-left">

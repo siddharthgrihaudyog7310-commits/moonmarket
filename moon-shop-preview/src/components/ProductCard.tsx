@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Plus } from 'lucide-react';
 import { Product } from '../types';
+import { CATEGORY_COLORS } from '../data';
 
 interface ProductCardProps {
   product: Product;
@@ -9,9 +10,13 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product, index, onAddToCart }: ProductCardProps) {
+  const tileColor = CATEGORY_COLORS[product.category] ?? '#F3E4C0';
   return (
     <div className="group relative flex flex-col h-full border border-brand-green/12 hover:border-brand-green/35 transition-colors bg-brand-cream">
-      <div className="relative aspect-square bg-brand-cream/50 overflow-hidden border-b border-brand-green/12">
+      <div
+        className="relative aspect-square overflow-hidden border-b border-brand-green/12"
+        style={{ backgroundColor: tileColor }}
+      >
         {typeof index === 'number' && (
           <span className="absolute top-0 left-0 font-mono text-[10px] text-brand-green/30 px-2.5 py-2 z-10">
             {String(index + 1).padStart(2, '0')}

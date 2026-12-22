@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import { motion } from 'motion/react';
 import { ChevronDown, Check } from 'lucide-react';
-import { PRODUCTS, CATEGORIES } from '../data';
+import { PRODUCTS, CATEGORIES, CATEGORY_COLORS } from '../data';
 import ProductCard from '../components/ProductCard';
 import { Product } from '../types';
 import { useSearchParams } from 'react-router-dom';
@@ -118,12 +118,13 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
               <button
                 key={cat.name}
                 onClick={() => setSearchParams({ category: cat.name })}
+                style={isActive ? { backgroundColor: CATEGORY_COLORS[cat.name] } : undefined}
                 className={`shrink-0 flex-1 flex items-center justify-center gap-2 px-6 py-4 text-center whitespace-nowrap transition-colors ${
-                  isActive ? 'bg-brand-green text-brand-cream' : 'text-brand-green/55 hover:bg-brand-green/5'
+                  isActive ? 'text-brand-green' : 'text-brand-green/55 hover:bg-brand-green/5'
                 }`}
               >
                 <span className="text-[12px] font-bold uppercase tracking-[0.12em]">{cat.name}</span>
-                <span className={`font-mono text-[10px] ${isActive ? 'text-brand-cream/60' : 'opacity-50'}`}>{count}</span>
+                <span className={`font-mono text-[10px] ${isActive ? 'opacity-60' : 'opacity-50'}`}>{count}</span>
               </button>
             );
           })}
@@ -153,6 +154,10 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
                 {productSections.map(({ key, items }) => (
                   <div key={key}>
                     <div className="flex items-baseline gap-3 mb-5 pb-3 border-b border-brand-green/10">
+                      <span
+                        className="w-2.5 h-2.5 rounded-full shrink-0"
+                        style={{ backgroundColor: CATEGORY_COLORS[items[0].category] }}
+                      />
                       <h3 className="font-serif font-semibold text-brand-green text-lg">{key}</h3>
                       {items.length > 1 && (
                         <span className="font-mono text-[10px] text-brand-green/35 uppercase tracking-wider">
