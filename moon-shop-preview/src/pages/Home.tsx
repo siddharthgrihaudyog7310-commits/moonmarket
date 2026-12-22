@@ -1,12 +1,13 @@
 import { motion } from 'motion/react';
 import { MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { CATEGORIES, PALETTE } from '../data';
+import { PRODUCTS, CATEGORIES, PALETTE } from '../data';
+import { Product } from '../types';
 import ErrorBoundary from '../components/ErrorBoundary';
 import IntroSplash from '../components/IntroSplash';
 import StoryVideo from '../components/StoryVideo';
 
-export default function Home() {
+export default function Home({ onAddToCart }: { onAddToCart: (product: Product) => void }) {
   return (
     <div className="bg-brand-cream min-h-screen">
       <ErrorBoundary>
@@ -163,23 +164,64 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Whole Spices Section — statement only, no product cards */}
-      <section className="bg-[#D8E2E0]/30 py-24 lg:py-28">
+      {/* Whole Spices Section */}
+      <section className="bg-[#D8E2E0]/30 py-24 lg:py-32 overflow-hidden">
         <div className="max-w-[1400px] mx-auto px-6 sm:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="max-w-2xl mx-auto text-center"
-          >
-            <span className="text-brand-gold text-[10px] font-black uppercase tracking-[0.3em] block mb-4">Whole Spices</span>
-            <h2 className="font-sans font-extrabold text-brand-green text-3xl md:text-4xl leading-tight mb-6">
-              Buy it whole. Grind it at home.
-            </h2>
-            <p className="text-brand-green/70 text-base leading-relaxed mb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8 border-b border-brand-green/15 pb-6">
+            <div className="space-y-4">
+              <span className="text-brand-gold text-[10px] font-black uppercase tracking-[0.3em] block">Whole Spices</span>
+              <h2 className="font-sans font-extrabold text-brand-green text-3xl md:text-4xl leading-tight">Buy it whole. Grind it at home.</h2>
+            </div>
+            <p className="text-brand-green/70 text-base max-w-sm">
               Pre-ground spice loses its aroma within weeks of being cracked open. Whole spice keeps it until you grind it — that's the whole reason we sell it this way.
             </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-20">
+            {PRODUCTS.filter(p => p.category === 'Whole Spices').slice(0, 6).map((product, idx) => (
+              <motion.div
+                key={product.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.1 }}
+              >
+                <div
+                  className="group relative aspect-[4/5] overflow-hidden mb-8 border border-brand-green/5 shadow-xl p-10"
+                  style={{ backgroundColor: PALETTE[idx % PALETTE.length] }}
+                >
+                  <Link to={`/product/${product.id}`} className="block h-full">
+                    <div className="absolute inset-0 bg-brand-green translate-y-full group-hover:translate-y-0 transition-transform duration-700 z-10 opacity-10 pointer-events-none" />
+                    <img
+                      src={product.image}
+                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-1000"
+                      alt={product.name}
+                      referrerPolicy="no-referrer"
+                    />
+                  </Link>
+                  <div className="absolute bottom-0 left-0 right-0 p-8 z-20 bg-gradient-to-t from-brand-green/90 to-transparent sm:translate-y-full sm:group-hover:translate-y-0 transition-transform duration-500">
+                    <button
+                      onClick={() => onAddToCart(product)}
+                      className="w-full py-4 bg-brand-gold text-white font-bold uppercase text-[10px] tracking-[0.3em] hover:bg-white hover:text-brand-gold transition-colors"
+                    >
+                      Add to Cart
+                    </button>
+                  </div>
+                </div>
+                <div className="flex justify-between items-start">
+                  <div>
+                    <Link to={`/product/${product.id}`}>
+                      <h4 className="text-lg font-sans font-semibold text-brand-green group-hover:text-brand-gold transition-colors leading-tight mb-1 truncate">{product.name}</h4>
+                    </Link>
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-brand-green/30">{product.category}</p>
+                  </div>
+                  <p className="text-base font-sans font-bold text-brand-green/60 uppercase tracking-wider">₹{product.price}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="mt-24 text-center">
             <Link
               to="/shop?category=Whole Spices"
               className="group relative inline-block bg-brand-green text-white px-16 py-7 rounded-none font-black uppercase text-[10px] tracking-[0.5em] overflow-hidden shadow-2xl"
@@ -187,7 +229,7 @@ export default function Home() {
               <span className="relative z-10">See All Whole Spices</span>
               <div className="absolute inset-0 bg-brand-gold translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
             </Link>
-          </motion.div>
+          </div>
         </div>
       </section>
 
