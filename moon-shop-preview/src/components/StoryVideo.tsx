@@ -1,18 +1,15 @@
-export default function StoryVideo({ index }: { index: string }) {
+export default function StoryVideo() {
   return (
-    <section className="bg-gradient-to-br from-[#E6CFD6]/50 via-brand-cream to-[#DCE3C8]/50 py-24 lg:py-32">
+    <section className="bg-[#F0D9C7]/40 py-24 lg:py-32">
       <div className="max-w-[1400px] mx-auto px-6 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
           <div className="space-y-6 text-center lg:text-left">
-            <div className="flex items-center justify-center lg:justify-start gap-3">
-              <span className="text-brand-gold font-mono text-xs tracking-wider">{index}</span>
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-brand-green/50">From Our Shelves</span>
-            </div>
-            <h3 className="font-serif font-semibold text-brand-green text-3xl sm:text-4xl leading-[1.1]">
-              Hear it, see it, straight from Moon.
+            <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-brand-green/50">From the shop floor</span>
+            <h3 className="font-sans font-extrabold text-brand-green text-3xl sm:text-4xl leading-[1.1]">
+              What leaves our store, before it leaves our store.
             </h3>
             <p className="text-brand-green/70 text-base md:text-lg leading-relaxed max-w-md mx-auto lg:mx-0">
-              A quick look at what makes it to your table — real packs, real nuts, real freshness.
+              Weighed, checked and sealed by hand — this is the same process every pack goes through, on camera or not.
             </p>
           </div>
 

@@ -48,7 +48,7 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
       </div>
 
       {/* Hero Banner */}
-      <section className="bg-gradient-to-br from-[#F1E3A8] via-brand-cream to-[#F0D9C7] py-20 sm:py-28 overflow-hidden">
+      <section className="bg-brand-cream py-20 sm:py-28 overflow-hidden">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div
@@ -57,17 +57,14 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               className="max-w-xl"
             >
-              <div className="flex items-center gap-3 mb-6">
-                <span className="text-brand-gold font-mono text-xs tracking-wider">01</span>
-                <span className="inline-block text-brand-green/50 font-bold tracking-[0.3em] uppercase text-[10px]">
-                  Premium Dry Fruit Collection
-                </span>
-              </div>
-              <h1 className="font-serif font-semibold text-brand-green text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mb-6">
-                Healthy snacking starts here.
+              <span className="inline-block text-brand-gold font-bold tracking-[0.3em] uppercase text-[10px] mb-6">
+                Moon Spices &amp; Groceries, Lucknow
+              </span>
+              <h1 className="font-sans font-extrabold text-brand-green text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mb-6">
+                Hand-picked. Hand-packed. Nothing vague about it.
               </h1>
               <p className="text-brand-green/70 text-sm sm:text-base max-w-md mb-10">
-                Hand-picked almonds, cashews, dates and spices — sourced with care, packed fresh, delivered pan-India.
+                No shortcuts, no filler, no unnamed "premium" claims — what's listed on this site is exactly what ships to your door.
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 <Link
@@ -82,7 +79,7 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
                   rel="noopener noreferrer"
                   className="border border-brand-green text-brand-green px-8 py-4 font-bold uppercase text-[10px] tracking-[0.3em] hover:bg-brand-green hover:text-white transition-colors"
                 >
-                  Bulk Orders
+                  Order on WhatsApp
                 </a>
               </div>
             </motion.div>
@@ -123,14 +120,29 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
         </div>
       </section>
 
+      {/* Value props — grounded in how the shop actually operates, not invented claims */}
+      <section className="bg-brand-green py-10 lg:py-12">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
+            {[
+              { title: 'Weighed by hand', body: 'Every pack is portioned and sealed in front of us, not pulled off a factory line.' },
+              { title: 'Sourced, not resold', body: 'We buy from farms and mills we deal with directly, so we know where a pack actually came from.' },
+              { title: 'One shop, one standard', body: "If it's not something we'd buy for our own kitchen, it doesn't go up on the site." },
+            ].map((item, i) => (
+              <div key={item.title} className={`pt-8 sm:pt-0 ${i > 0 ? 'sm:pl-6' : ''}`}>
+                <h3 className="text-white font-sans font-bold text-base mb-2">{item.title}</h3>
+                <p className="text-white/60 text-sm leading-relaxed">{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Shop by Category Section */}
       <section className="pt-20 lg:pt-28 pb-20 lg:pb-28 bg-brand-cream">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
-          <div className="flex items-end justify-between gap-6 border-b border-brand-green/15 pb-6 mb-2">
-            <div className="flex items-center gap-3">
-              <span className="text-brand-gold font-mono text-xs tracking-wider">02</span>
-              <h2 className="font-serif font-semibold text-brand-green text-2xl sm:text-3xl">Shop by Category</h2>
-            </div>
+          <div className="flex items-end justify-between gap-6 border-b border-brand-green/15 pb-6 mb-8">
+            <h2 className="font-sans font-extrabold text-brand-green text-2xl sm:text-3xl">What We Stock</h2>
             <Link
               to="/shop"
               className="hidden sm:inline text-brand-green/60 hover:text-brand-gold text-[10px] font-bold uppercase tracking-[0.3em] transition-colors"
@@ -164,17 +176,16 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
         </div>
       </section>
 
-      <StoryVideo index="03" />
+      <StoryVideo />
 
       {/* Bulk Orders CTA Banner */}
       <section className="bg-brand-green py-16 lg:py-20">
         <div className="max-w-[1400px] mx-auto px-6 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
           <div>
-            <div className="flex items-center justify-center md:justify-start gap-3 mb-3">
-              <span className="text-brand-gold font-mono text-xs tracking-wider">04</span>
-              <span className="text-brand-gold/80 text-[10px] font-black uppercase tracking-[0.4em]">For Shops, Events &amp; Gifting</span>
-            </div>
-            <h3 className="font-serif font-semibold text-2xl md:text-3xl text-white leading-tight">Looking to order in bulk?</h3>
+            <span className="text-brand-gold text-[10px] font-black uppercase tracking-[0.5em] block mb-3">For Shops, Events &amp; Gifting</span>
+            <h3 className="font-sans font-extrabold text-2xl md:text-3xl text-white leading-tight">
+              Ordering for a shop, event, or as a gift? Message us directly.
+            </h3>
           </div>
           <a
             href="https://wa.me/917054578781?text=Hi%2C%20I%27m%20interested%20in%20placing%20a%20bulk%20order."
@@ -188,25 +199,22 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
         </div>
       </section>
 
-      {/* Spices Section - "Authentic Aromatic Masale" */}
-      <section className="bg-gradient-to-b from-[#D8E2E0]/40 via-brand-cream to-brand-cream py-24 lg:py-32 overflow-hidden">
+      {/* Whole Spices Section */}
+      <section className="bg-[#D8E2E0]/30 py-24 lg:py-32 overflow-hidden">
         <div className="max-w-[1400px] mx-auto px-6 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8 border-b border-brand-green/15 pb-6">
             <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <span className="text-brand-gold font-mono text-xs tracking-wider">05</span>
-                <span className="text-brand-green/50 text-[10px] font-black uppercase tracking-[0.3em]">The Spice Harvest</span>
-              </div>
-              <h2 className="font-serif font-semibold text-brand-green text-3xl md:text-4xl leading-tight">Authentic Aromatic Masale</h2>
+              <span className="text-brand-gold text-[10px] font-black uppercase tracking-[0.3em] block">Whole Spices</span>
+              <h2 className="font-sans font-extrabold text-brand-green text-3xl md:text-4xl leading-tight">Buy it whole. Grind it at home.</h2>
             </div>
             <p className="text-brand-green/70 text-base max-w-sm">
-              Discover our obsidian-grade spices, stone-ground to preserve heritage aromas and medicinal potency.
+              Pre-ground spice loses its aroma within weeks of being cracked open. Whole spice keeps it until you grind it — that's the whole reason we sell it this way.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-20">
             {PRODUCTS.filter(p => p.category === 'Whole Spices').slice(0, 6).map((product, idx) => (
-              <motion.div 
+              <motion.div
                 key={product.id}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -249,11 +257,11 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
           </div>
 
           <div className="mt-24 text-center">
-            <Link 
+            <Link
               to="/shop?category=Whole Spices"
               className="group relative inline-block bg-brand-green text-white px-16 py-7 rounded-none font-black uppercase text-[10px] tracking-[0.5em] overflow-hidden shadow-2xl"
             >
-              <span className="relative z-10">Explore All Masale</span>
+              <span className="relative z-10">See All Whole Spices</span>
               <div className="absolute inset-0 bg-brand-gold translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
             </Link>
           </div>
@@ -262,7 +270,7 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
 
       {/* Ticker - Minimalist Style */}
       <div className="fixed bottom-0 left-0 w-full h-8 bg-brand-green text-white/80 flex items-center justify-center overflow-hidden z-40 font-bold text-[9px] uppercase tracking-[0.4em] shadow-2xl backdrop-blur-sm">
-        <motion.div 
+        <motion.div
           animate={{ x: [0, -1000] }}
           transition={{ repeat: Infinity, duration: 30, ease: "linear" }}
           className="flex items-center gap-24 whitespace-nowrap px-12"
