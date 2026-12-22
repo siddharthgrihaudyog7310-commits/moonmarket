@@ -105,12 +105,12 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
           </div>
         </div>
 
-        {/* Category Tabs — full-width horizontal navigation */}
+        {/* Category Tabs — single bordered segmented control */}
         <div className="flex items-center gap-3 mb-6">
           <span className="text-brand-gold font-mono text-xs tracking-wider">02</span>
           <h3 className="font-serif font-semibold text-brand-green text-xl">Categories</h3>
         </div>
-        <div className="flex items-stretch gap-8 overflow-x-auto mb-14 border-b border-brand-green/15 scrollbar-none">
+        <div className="flex overflow-x-auto mb-14 border border-brand-green/15 divide-x divide-brand-green/15 scrollbar-none">
           {CATEGORIES.map(cat => {
             const count = PRODUCTS.filter((p) => p.category === cat.name).length;
             const isActive = activeCategory === cat.name;
@@ -118,13 +118,12 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
               <button
                 key={cat.name}
                 onClick={() => setSearchParams({ category: cat.name })}
-                className={`relative shrink-0 flex items-baseline gap-2 pb-4 text-left transition-colors whitespace-nowrap ${
-                  isActive ? 'text-brand-green' : 'text-brand-green/40 hover:text-brand-green/70'
+                className={`shrink-0 flex-1 flex items-center justify-center gap-2 px-6 py-4 text-center whitespace-nowrap transition-colors ${
+                  isActive ? 'bg-brand-green text-brand-cream' : 'text-brand-green/55 hover:bg-brand-green/5'
                 }`}
               >
-                <span className="text-[13px] font-bold uppercase tracking-[0.12em]">{cat.name}</span>
-                <span className="font-mono text-[10px] opacity-60">{count}</span>
-                {isActive && <span className="absolute left-0 right-0 -bottom-px h-[2px] bg-brand-gold" />}
+                <span className="text-[12px] font-bold uppercase tracking-[0.12em]">{cat.name}</span>
+                <span className={`font-mono text-[10px] ${isActive ? 'text-brand-cream/60' : 'opacity-50'}`}>{count}</span>
               </button>
             );
           })}
