@@ -15,15 +15,10 @@ const SORT_LABELS: Record<SortOption, string> = {
   'name-asc': 'Name: A to Z',
 };
 
-// Derived from the catalog so the slider never silently hides a product
-// priced above a stale hardcoded ceiling.
-const MAX_PRICE = Math.max(...PRODUCTS.map((p) => p.price));
-
 export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) => void }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const activeCategory = searchParams.get('category') || 'All';
   const searchQuery = searchParams.get('search') || '';
-  const [priceRange, setPriceRange] = useState([0, MAX_PRICE]);
   const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [isSortOpen, setIsSortOpen] = useState(false);
 
@@ -36,9 +31,8 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
     const query = searchQuery.trim().toLowerCase();
     const filtered = PRODUCTS.filter(product => {
       const matchesCategory = activeCategory === 'All' || product.category === activeCategory;
-      const matchesPrice = product.price <= priceRange[1];
       const matchesSearch = !query || product.name.toLowerCase().includes(query) || product.category.toLowerCase().includes(query);
-      return matchesCategory && matchesPrice && matchesSearch;
+      return matchesCategory && matchesSearch;
     });
 
     switch (sortBy) {
@@ -51,7 +45,7 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
       default:
         return filtered;
     }
-  }, [activeCategory, priceRange, sortBy, searchQuery]);
+  }, [activeCategory, sortBy, searchQuery]);
 
   // Group variants of the same product type (e.g. every almond variety)
   // together, in the order each group first appears in the sorted list.
@@ -111,68 +105,34 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
           </div>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-16 lg:gap-24">
-          {/* Sidebar Filters */}
-          <aside className="lg:w-72 shrink-0 space-y-12">
-            {/* Category Navigation */}
-            <div>
-              <div className="flex items-center gap-3 mb-5">
-                <span className="text-brand-gold font-mono text-xs tracking-wider">02</span>
-                <h3 className="font-serif font-semibold text-brand-green text-xl">Categories</h3>
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                {CATEGORIES.map(cat => {
-                  const count = PRODUCTS.filter((p) => p.category === cat.name).length;
-                  const isActive = activeCategory === cat.name;
-                  return (
-                    <button
-                      key={cat.name}
-                      onClick={() => setSearchParams({ category: cat.name })}
-                      className={`flex flex-col items-start gap-2 px-4 py-3.5 border text-left transition-colors ${
-                        isActive
-                          ? 'bg-brand-green border-brand-green text-brand-cream'
-                          : 'border-brand-green/15 text-brand-green/70 hover:border-brand-green/40'
-                      }`}
-                    >
-                      <span className="text-[11px] font-bold uppercase tracking-[0.12em]">{cat.name}</span>
-                      <span className={`font-mono text-[10px] ${isActive ? 'text-brand-cream/60' : 'text-brand-green/35'}`}>
-                        {count}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+        {/* Category Tabs — full-width horizontal navigation */}
+        <div className="flex items-center gap-3 mb-6">
+          <span className="text-brand-gold font-mono text-xs tracking-wider">02</span>
+          <h3 className="font-serif font-semibold text-brand-green text-xl">Categories</h3>
+        </div>
+        <div className="flex items-stretch gap-8 overflow-x-auto mb-14 border-b border-brand-green/15 scrollbar-none">
+          {CATEGORIES.map(cat => {
+            const count = PRODUCTS.filter((p) => p.category === cat.name).length;
+            const isActive = activeCategory === cat.name;
+            return (
+              <button
+                key={cat.name}
+                onClick={() => setSearchParams({ category: cat.name })}
+                className={`relative shrink-0 flex items-baseline gap-2 pb-4 text-left transition-colors whitespace-nowrap ${
+                  isActive ? 'text-brand-green' : 'text-brand-green/40 hover:text-brand-green/70'
+                }`}
+              >
+                <span className="text-[13px] font-bold uppercase tracking-[0.12em]">{cat.name}</span>
+                <span className="font-mono text-[10px] opacity-60">{count}</span>
+                {isActive && <span className="absolute left-0 right-0 -bottom-px h-[2px] bg-brand-gold" />}
+              </button>
+            );
+          })}
+        </div>
 
-            {/* Price Filter */}
-            <div>
-              <div className="flex items-center gap-3 mb-5">
-                <span className="text-brand-gold font-mono text-xs tracking-wider">03</span>
-                <h3 className="font-serif font-semibold text-brand-green text-xl">Price</h3>
-              </div>
-              <div className="border-t border-brand-green/15 pt-6 space-y-5">
-                <div className="flex items-baseline justify-between font-mono text-xs text-brand-green/40">
-                  <span>₹0</span>
-                  <span>Up to ₹{priceRange[1]}</span>
-                </div>
-                <input
-                  type="range"
-                  min="0"
-                  max={MAX_PRICE}
-                  value={priceRange[1]}
-                  onChange={(e) => setPriceRange([0, parseInt(e.target.value)])}
-                  style={{
-                    background: `linear-gradient(to right, #1B3022 ${(priceRange[1] / MAX_PRICE) * 100}%, rgba(27, 48, 34, 0.1) ${(priceRange[1] / MAX_PRICE) * 100}%)`
-                  }}
-                  className="w-full h-[2px] appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:rounded-none [&::-webkit-slider-thumb]:bg-brand-gold [&::-webkit-slider-thumb]:cursor-pointer"
-                />
-              </div>
-            </div>
-          </aside>
-
-          {/* Product Grid */}
-          <div className="flex-grow">
-            {searchQuery && (
+        {/* Product Grid */}
+        <div>
+          {searchQuery && (
               <div className="flex items-center gap-3 mb-10 text-[11px] font-bold uppercase tracking-widest text-brand-green/60">
                 <span>
                   Showing results for <span className="text-brand-green">"{searchQuery}"</span>
@@ -241,10 +201,7 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
                   <>
                     <p className="font-serif font-semibold text-brand-green text-2xl">No items match your refined selection.</p>
                     <button
-                      onClick={() => {
-                        setPriceRange([0, MAX_PRICE]);
-                        setSearchParams({});
-                      }}
+                      onClick={() => setSearchParams({})}
                       className="mt-8 text-brand-gold text-[10px] font-black uppercase tracking-widest border-b border-brand-gold/20 pb-1"
                     >
                       Clear All Filters
@@ -254,7 +211,6 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
               </div>
             )}
           </div>
-        </div>
       </div>
     </div>
   );
