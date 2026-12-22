@@ -233,6 +233,75 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
         </div>
       </section>
 
+      {/* Dry Fruits Section */}
+      <section className="bg-[#F0D9C7]/30 py-24 lg:py-32 overflow-hidden">
+        <div className="max-w-[1400px] mx-auto px-6 sm:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8 border-b border-brand-green/15 pb-6">
+            <div className="space-y-4">
+              <span className="text-brand-gold text-[10px] font-black uppercase tracking-[0.3em] block">Dry Fruits</span>
+              <h2 className="font-sans font-extrabold text-brand-green text-3xl md:text-4xl leading-tight">Almonds, cashews, dates, done right.</h2>
+            </div>
+            <p className="text-brand-green/70 text-base max-w-sm">
+              Hand-sorted for size and quality, weighed fresh for every order — not sitting pre-packed on a shelf for months.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-20">
+            {PRODUCTS.filter(p => p.category === 'Dry Fruits').slice(0, 6).map((product, idx) => (
+              <motion.div
+                key={product.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.1 }}
+              >
+                <div
+                  className="group relative aspect-[4/5] overflow-hidden mb-8 border border-brand-green/5 shadow-xl p-10"
+                  style={{ backgroundColor: PALETTE[idx % PALETTE.length] }}
+                >
+                  <Link to={`/product/${product.id}`} className="block h-full">
+                    <div className="absolute inset-0 bg-brand-green translate-y-full group-hover:translate-y-0 transition-transform duration-700 z-10 opacity-10 pointer-events-none" />
+                    <img
+                      src={product.image}
+                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-1000"
+                      alt={product.name}
+                      referrerPolicy="no-referrer"
+                    />
+                  </Link>
+                  <div className="absolute bottom-0 left-0 right-0 p-8 z-20 bg-gradient-to-t from-brand-green/90 to-transparent sm:translate-y-full sm:group-hover:translate-y-0 transition-transform duration-500">
+                    <button
+                      onClick={() => onAddToCart(product)}
+                      className="w-full py-4 bg-brand-gold text-white font-bold uppercase text-[10px] tracking-[0.3em] hover:bg-white hover:text-brand-gold transition-colors"
+                    >
+                      Add to Cart
+                    </button>
+                  </div>
+                </div>
+                <div className="flex justify-between items-start">
+                  <div>
+                    <Link to={`/product/${product.id}`}>
+                      <h4 className="text-lg font-sans font-semibold text-brand-green group-hover:text-brand-gold transition-colors leading-tight mb-1 truncate">{product.name}</h4>
+                    </Link>
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-brand-green/30">{product.category}</p>
+                  </div>
+                  <p className="text-base font-sans font-bold text-brand-green/60 uppercase tracking-wider">₹{product.price}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="mt-24 text-center">
+            <Link
+              to="/shop?category=Dry Fruits"
+              className="group relative inline-block bg-brand-green text-white px-16 py-7 rounded-none font-black uppercase text-[10px] tracking-[0.5em] overflow-hidden shadow-2xl"
+            >
+              <span className="relative z-10">See All Dry Fruits</span>
+              <div className="absolute inset-0 bg-brand-gold translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Ticker - Minimalist Style */}
       <div className="fixed bottom-0 left-0 w-full h-8 bg-brand-green text-white/80 flex items-center justify-center overflow-hidden z-40 font-bold text-[9px] uppercase tracking-[0.4em] shadow-2xl backdrop-blur-sm">
         <motion.div
