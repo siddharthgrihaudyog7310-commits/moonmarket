@@ -104,30 +104,37 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
                 <span className="text-brand-gold font-mono text-xs tracking-wider">02</span>
                 <h3 className="font-serif font-semibold text-brand-green text-xl">Categories</h3>
               </div>
-              <div className="border-t border-brand-green/15">
+              <div className="grid grid-cols-2 gap-2">
                 <button
                   onClick={() => setSearchParams({})}
-                  className={`group w-full flex items-center justify-between gap-4 py-3 border-b border-brand-green/10 text-left transition-colors ${activeCategory === 'All' ? 'text-brand-green' : 'text-brand-green/45 hover:text-brand-green'}`}
+                  className={`flex flex-col items-start gap-2 px-4 py-3.5 border text-left transition-colors ${
+                    activeCategory === 'All'
+                      ? 'bg-brand-green border-brand-green text-brand-cream'
+                      : 'border-brand-green/15 text-brand-green/70 hover:border-brand-green/40'
+                  }`}
                 >
-                  <span className="flex items-center gap-3">
-                    <span className={`block w-[3px] self-stretch -my-3 transition-colors ${activeCategory === 'All' ? 'bg-brand-gold' : 'bg-transparent'}`} />
-                    <span className="text-[12px] font-bold uppercase tracking-[0.15em]">All Offerings</span>
+                  <span className="text-[11px] font-bold uppercase tracking-[0.12em]">All Offerings</span>
+                  <span className={`font-mono text-[10px] ${activeCategory === 'All' ? 'text-brand-cream/60' : 'text-brand-green/35'}`}>
+                    {PRODUCTS.length}
                   </span>
-                  <span className="font-mono text-[10px] text-brand-green/30">{PRODUCTS.length}</span>
                 </button>
                 {CATEGORIES.map(cat => {
                   const count = PRODUCTS.filter((p) => p.category === cat.name).length;
+                  const isActive = activeCategory === cat.name;
                   return (
                     <button
                       key={cat.name}
                       onClick={() => setSearchParams({ category: cat.name })}
-                      className={`group w-full flex items-center justify-between gap-4 py-3 border-b border-brand-green/10 text-left transition-colors ${activeCategory === cat.name ? 'text-brand-green' : 'text-brand-green/45 hover:text-brand-green'}`}
+                      className={`flex flex-col items-start gap-2 px-4 py-3.5 border text-left transition-colors ${
+                        isActive
+                          ? 'bg-brand-green border-brand-green text-brand-cream'
+                          : 'border-brand-green/15 text-brand-green/70 hover:border-brand-green/40'
+                      }`}
                     >
-                      <span className="flex items-center gap-3">
-                        <span className={`block w-[3px] self-stretch -my-3 transition-colors ${activeCategory === cat.name ? 'bg-brand-gold' : 'bg-transparent'}`} />
-                        <span className="text-[12px] font-bold uppercase tracking-[0.15em]">{cat.name}</span>
+                      <span className="text-[11px] font-bold uppercase tracking-[0.12em]">{cat.name}</span>
+                      <span className={`font-mono text-[10px] ${isActive ? 'text-brand-cream/60' : 'text-brand-green/35'}`}>
+                        {count}
                       </span>
-                      <span className="font-mono text-[10px] text-brand-green/30">{count}</span>
                     </button>
                   );
                 })}
