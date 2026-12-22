@@ -4,6 +4,8 @@ export interface Product {
   id: string;
   name: string;
   category: Category;
+  /** Groups variants of the same product type together on the Shop page (e.g. all almond varieties under "Almonds"). Falls back to `name` when a product has no variants. */
+  group?: string;
   description: string;
   /** Price for the default (first) entry in weightOptions. */
   price: number;

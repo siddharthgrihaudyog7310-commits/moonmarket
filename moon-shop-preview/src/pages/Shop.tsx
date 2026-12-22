@@ -53,6 +53,22 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
     }
   }, [activeCategory, priceRange, sortBy, searchQuery]);
 
+  // Group variants of the same product type (e.g. every almond variety)
+  // together, in the order each group first appears in the sorted list.
+  const productSections = useMemo(() => {
+    const order: string[] = [];
+    const map = new Map<string, Product[]>();
+    filteredProducts.forEach((product) => {
+      const key = product.group ?? product.name;
+      if (!map.has(key)) {
+        map.set(key, []);
+        order.push(key);
+      }
+      map.get(key)!.push(product);
+    });
+    return order.map((key) => ({ key, items: map.get(key)! }));
+  }, [filteredProducts]);
+
   return (
     <div className="bg-brand-cream min-h-screen pt-32 pb-24">
       <div className="max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12">
@@ -105,19 +121,6 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
                 <h3 className="font-serif font-semibold text-brand-green text-xl">Categories</h3>
               </div>
               <div className="grid grid-cols-2 gap-2">
-                <button
-                  onClick={() => setSearchParams({})}
-                  className={`flex flex-col items-start gap-2 px-4 py-3.5 border text-left transition-colors ${
-                    activeCategory === 'All'
-                      ? 'bg-brand-green border-brand-green text-brand-cream'
-                      : 'border-brand-green/15 text-brand-green/70 hover:border-brand-green/40'
-                  }`}
-                >
-                  <span className="text-[11px] font-bold uppercase tracking-[0.12em]">All Offerings</span>
-                  <span className={`font-mono text-[10px] ${activeCategory === 'All' ? 'text-brand-cream/60' : 'text-brand-green/35'}`}>
-                    {PRODUCTS.length}
-                  </span>
-                </button>
                 {CATEGORIES.map(cat => {
                   const count = PRODUCTS.filter((p) => p.category === cat.name).length;
                   const isActive = activeCategory === cat.name;
@@ -187,21 +190,38 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
               </div>
             )}
             {filteredProducts.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
-                {filteredProducts.map((product, idx) => (
-                  <motion.div
-                    layout
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    key={product.id}
-                  >
-                    <ProductCard
-                      product={product}
-                      index={idx}
-                      onAddToCart={onAddToCart}
-                    />
-                  </motion.div>
+              <div className="space-y-14">
+                {productSections.map(({ key, items }) => (
+                  <div key={key}>
+                    <div className="flex items-baseline gap-3 mb-5 pb-3 border-b border-brand-green/10">
+                      <h3 className="font-serif font-semibold text-brand-green text-lg">{key}</h3>
+                      {items.length > 1 && (
+                        <span className="font-mono text-[10px] text-brand-green/35 uppercase tracking-wider">
+                          {items.length} varieties
+                        </span>
+                      )}
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+                      {items.map((product) => {
+                        const idx = filteredProducts.findIndex((p) => p.id === product.id);
+                        return (
+                          <motion.div
+                            layout
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            key={product.id}
+                          >
+                            <ProductCard
+                              product={product}
+                              index={idx}
+                              onAddToCart={onAddToCart}
+                            />
+                          </motion.div>
+                        );
+                      })}
+                    </div>
+                  </div>
                 ))}
               </div>
             ) : (

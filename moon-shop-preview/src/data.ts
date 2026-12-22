@@ -25,6 +25,7 @@ export const PRODUCTS: Product[] = [
     id: 'almonds',
     name: 'Premium Almonds',
     category: 'Dry Fruits',
+    group: 'Almonds',
     description:
       "Our Premium Almonds are sourced from the finest orchards and hand-sorted for size and quality. Naturally rich in protein, fibre, and healthy fats, they make a wholesome everyday snack or a thoughtful gift for the ones you love.",
     price: 550,
@@ -44,6 +45,7 @@ export const PRODUCTS: Product[] = [
     id: 'california-almonds',
     name: 'California Almonds',
     category: 'Dry Fruits',
+    group: 'Almonds',
     description:
       "Our California Almonds are sourced for consistent size and a rich, nutty flavour. Available in 50g, 100g, and 500g packs to suit everyday snacking or stocking up.",
     price: 100,
@@ -66,6 +68,7 @@ export const PRODUCTS: Product[] = [
     id: 'badam-sonora',
     name: 'Badam Sonora',
     category: 'Dry Fruits',
+    group: 'Almonds',
     description:
       "Badam Sonora is a premium almond variety prized for its bold flavour and firm bite. Hand-sorted and packed fresh in a 250g pack.",
     price: 650,
@@ -82,6 +85,7 @@ export const PRODUCTS: Product[] = [
     id: 'almonds-jumbo',
     name: 'Almonds Jumbo',
     category: 'Dry Fruits',
+    group: 'Almonds',
     description:
       "Almonds Jumbo are extra-large, hand-picked almonds for those who want more nut in every bite. Packed fresh in a 500g pack.",
     price: 1100,
