@@ -93,12 +93,39 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
         </div>
       </section>
 
+      {/* Stat Band — real catalog numbers, not marketing fluff */}
+      <section className="bg-brand-cream pb-20 lg:pb-28">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            {[
+              { value: PRODUCTS.length, label: 'Products', color: PALETTE[0] },
+              { value: CATEGORIES.length, label: 'Categories', color: PALETTE[3] },
+              { value: PRODUCTS.filter((p) => p.isBestseller).length, label: 'Bestsellers', color: PALETTE[1] },
+              { value: null, label: 'Pan-India Delivery', color: PALETTE[5] },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                className="p-6 sm:p-8 flex flex-col gap-2"
+                style={{ backgroundColor: stat.color }}
+              >
+                {stat.value !== null ? (
+                  <span className="font-serif font-semibold text-brand-green text-4xl sm:text-5xl">{stat.value}+</span>
+                ) : (
+                  <span className="font-serif font-semibold text-brand-green text-2xl sm:text-3xl leading-tight">Everywhere</span>
+                )}
+                <span className="text-brand-green/60 text-[10px] font-bold uppercase tracking-[0.2em]">{stat.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Shop by Category Section */}
-      <section className="pt-20 lg:pt-28 bg-brand-cream">
+      <section className="pb-20 lg:pb-28 bg-brand-cream">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
           <div className="flex items-end justify-between gap-6 border-b border-brand-green/15 pb-6 mb-2">
             <div className="flex items-center gap-3">
-              <span className="text-brand-gold font-mono text-xs tracking-wider">02</span>
+              <span className="text-brand-gold font-mono text-xs tracking-wider">03</span>
               <h2 className="font-serif font-semibold text-brand-green text-2xl sm:text-3xl">Shop by Category</h2>
             </div>
             <Link
@@ -134,14 +161,14 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
         </div>
       </section>
 
-      <StoryVideo index="03" />
+      <StoryVideo index="04" />
 
       {/* Bulk Orders CTA Banner */}
       <section className="bg-brand-green py-16 lg:py-20">
         <div className="max-w-[1400px] mx-auto px-6 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
           <div>
             <div className="flex items-center justify-center md:justify-start gap-3 mb-3">
-              <span className="text-brand-gold font-mono text-xs tracking-wider">04</span>
+              <span className="text-brand-gold font-mono text-xs tracking-wider">05</span>
               <span className="text-brand-gold/80 text-[10px] font-black uppercase tracking-[0.4em]">For Shops, Events &amp; Gifting</span>
             </div>
             <h3 className="font-serif font-semibold text-2xl md:text-3xl text-white leading-tight">Looking to order in bulk?</h3>
@@ -164,7 +191,7 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8 border-b border-brand-green/15 pb-6">
             <div className="space-y-4">
               <div className="flex items-center gap-3">
-                <span className="text-brand-gold font-mono text-xs tracking-wider">05</span>
+                <span className="text-brand-gold font-mono text-xs tracking-wider">06</span>
                 <span className="text-brand-green/50 text-[10px] font-black uppercase tracking-[0.3em]">The Spice Harvest</span>
               </div>
               <h2 className="font-serif font-semibold text-brand-green text-3xl md:text-4xl leading-tight">Authentic Aromatic Masale</h2>
