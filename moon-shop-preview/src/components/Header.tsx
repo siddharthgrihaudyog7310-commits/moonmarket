@@ -2,12 +2,13 @@ import { useState, useEffect } from 'react';
 import { ShoppingCart, Search, Menu, X, User, ChevronDown, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { CATEGORIES, PRODUCTS } from '../data';
+import { CATEGORIES, PRODUCTS, CATEGORY_COLORS } from '../data';
 import { useAuth } from '../context/AuthContext';
 
 export default function Header({ cartCount, onOpenCart }: { cartCount: number, onOpenCart: () => void }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
+  const [activeMegaCategory, setActiveMegaCategory] = useState(CATEGORIES[0].name);
   const [searchQuery, setSearchQuery] = useState('');
   const navigate = useNavigate();
   const location = useLocation();
@@ -140,43 +141,62 @@ export default function Header({ cartCount, onOpenCart }: { cartCount: number, o
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="absolute top-20 left-0 w-full bg-white border-b border-brand-green/10 p-12 z-40 overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.1)]"
+            className="absolute top-20 left-0 w-full bg-white border-b border-brand-green/10 z-40 overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.1)]"
           >
-            <div className="max-w-[1400px] mx-auto flex gap-12">
-              <div className="grid grid-cols-5 gap-12 flex-grow">
-                {Object.entries(categories).map(([category, items]) => (
-                  <div key={category}>
-                    <Link 
-                      to={`/shop?category=${category}`}
-                      onClick={() => setIsMegaMenuOpen(false)}
-                      className="text-brand-gold text-[10px] font-black uppercase tracking-[0.4em] mb-6 border-b border-brand-green/5 pb-2 block hover:text-brand-green transition-colors"
+            <div className="max-w-[1400px] mx-auto flex">
+              {/* Category rail */}
+              <div className="w-64 shrink-0 border-r border-brand-green/10 py-6">
+                {CATEGORIES.map((cat) => {
+                  const isActive = activeMegaCategory === cat.name;
+                  return (
+                    <button
+                      key={cat.name}
+                      onMouseEnter={() => setActiveMegaCategory(cat.name)}
+                      onClick={() => {
+                        navigate(`/shop?category=${cat.name}`);
+                        setIsMegaMenuOpen(false);
+                      }}
+                      className={`w-full flex items-center gap-3 px-8 py-4 text-left transition-colors ${
+                        isActive ? 'text-brand-green' : 'text-brand-green/50 hover:text-brand-green'
+                      }`}
+                      style={{ backgroundColor: isActive ? CATEGORY_COLORS[cat.name] : undefined }}
                     >
-                      {category}
-                    </Link>
-                    <ul className="space-y-4">
-                      {items.map(item => (
-                        <li key={item}>
-                          <Link 
-                            to={`/shop?category=${category}`}
-                            onClick={() => setIsMegaMenuOpen(false)}
-                            className="text-[11px] font-bold text-brand-green/50 hover:text-brand-green transition-colors block uppercase tracking-widest"
-                          >
-                            {item}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+                      <span
+                        className="w-2.5 h-2.5 rounded-full shrink-0"
+                        style={{ backgroundColor: CATEGORY_COLORS[cat.name] }}
+                      />
+                      <span className="text-[11px] font-black uppercase tracking-[0.2em]">{cat.name}</span>
+                    </button>
+                  );
+                })}
               </div>
-            </div>
-            
-            {/* Mega Menu Footer Accent */}
-            <div className="mt-12 pt-8 border-t border-brand-green/5 flex justify-between items-center">
-              <p className="text-[8px] text-brand-green/30 uppercase font-bold tracking-[0.2em]">New Season Harvest Arriving Weekly</p>
-              <Link to="/shop" className="text-[10px] text-brand-gold font-bold uppercase tracking-widest flex items-center">
-                Explore Full Grid <ArrowRight size={12} className="ml-2" />
-              </Link>
+
+              {/* Items panel */}
+              <div
+                className="flex-grow p-12 transition-colors"
+                style={{ backgroundColor: `${CATEGORY_COLORS[activeMegaCategory]}33` }}
+              >
+                <div className="grid grid-cols-3 gap-x-10 gap-y-4">
+                  {(categories[activeMegaCategory] || []).map((item) => (
+                    <Link
+                      key={item}
+                      to={`/shop?category=${activeMegaCategory}`}
+                      onClick={() => setIsMegaMenuOpen(false)}
+                      className="text-[11px] font-bold text-brand-green/60 hover:text-brand-green transition-colors uppercase tracking-widest"
+                    >
+                      {item}
+                    </Link>
+                  ))}
+                </div>
+
+                {/* Mega Menu Footer Accent */}
+                <div className="mt-12 pt-8 border-t border-brand-green/10 flex justify-between items-center">
+                  <p className="text-[8px] text-brand-green/40 uppercase font-bold tracking-[0.2em]">New Season Harvest Arriving Weekly</p>
+                  <Link to={`/shop?category=${activeMegaCategory}`} onClick={() => setIsMegaMenuOpen(false)} className="text-[10px] text-brand-green font-bold uppercase tracking-widest flex items-center hover:text-brand-gold transition-colors">
+                    Explore Full Grid <ArrowRight size={12} className="ml-2" />
+                  </Link>
+                </div>
+              </div>
             </div>
           </motion.div>
         )}
