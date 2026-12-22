@@ -41,6 +41,60 @@ export const PRODUCTS: Product[] = [
     ],
   },
   {
+    id: 'california-almonds',
+    name: 'California Almonds',
+    category: 'Dry Fruits',
+    description:
+      "Our California Almonds are sourced for consistent size and a rich, nutty flavour. Available in 50g, 100g, and 500g packs to suit everyday snacking or stocking up.",
+    price: 100,
+    weightOptions: ['50g', '100g', '500g'],
+    pricesByWeight: { '50g': 100, '100g': 200, '500g': 1000 },
+    image: '/products/california-almonds-50g.png',
+    imagesByWeight: {
+      '50g': '/products/california-almonds-50g.png',
+      '100g': '/products/california-almonds-100g.png',
+      '500g': '/products/california-almonds-500g.png',
+    },
+    additionalInfo: [
+      'Rich source of Vitamin E',
+      'High in protein & fibre',
+      'No added sugar or preservatives',
+      'Sun-dried',
+    ],
+  },
+  {
+    id: 'badam-sonora',
+    name: 'Badam Sonora',
+    category: 'Dry Fruits',
+    description:
+      "Badam Sonora is a premium almond variety prized for its bold flavour and firm bite. Hand-sorted and packed fresh in a 250g pack.",
+    price: 650,
+    weightOptions: ['250g'],
+    image: '/products/badam-sonora-250g.png',
+    additionalInfo: [
+      'Rich source of Vitamin E',
+      'High in protein & fibre',
+      'No added sugar or preservatives',
+      'Sun-dried',
+    ],
+  },
+  {
+    id: 'almonds-jumbo',
+    name: 'Almonds Jumbo',
+    category: 'Dry Fruits',
+    description:
+      "Almonds Jumbo are extra-large, hand-picked almonds for those who want more nut in every bite. Packed fresh in a 500g pack.",
+    price: 1100,
+    weightOptions: ['500g'],
+    image: '/products/almonds-jumbo-500g.png',
+    additionalInfo: [
+      'Rich source of Vitamin E',
+      'High in protein & fibre',
+      'No added sugar or preservatives',
+      'Sun-dried',
+    ],
+  },
+  {
     id: 'cashews',
     name: 'Whole Cashews',
     category: 'Dry Fruits',
