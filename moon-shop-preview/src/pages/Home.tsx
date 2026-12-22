@@ -60,9 +60,12 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
               MOON
             </span>
             <div className="relative max-w-xl">
-              <span className="inline-block text-brand-gold font-bold tracking-[0.3em] uppercase text-[10px] mb-6">
-                Premium Dry Fruit Collection
-              </span>
+              <div className="flex items-center gap-3 mb-6">
+                <span className="text-brand-gold font-mono text-xs tracking-wider">01</span>
+                <span className="inline-block text-brand-green/50 font-bold tracking-[0.3em] uppercase text-[10px]">
+                  Premium Dry Fruit Collection
+                </span>
+              </div>
               <h1 className="font-serif font-semibold text-brand-green text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mb-6">
                 Healthy snacking starts here.
               </h1>
@@ -131,14 +134,17 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
         </div>
       </section>
 
-      <StoryVideo />
+      <StoryVideo index="03" />
 
       {/* Bulk Orders CTA Banner */}
       <section className="bg-brand-green py-16 lg:py-20">
         <div className="max-w-[1400px] mx-auto px-6 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
           <div>
-            <span className="text-brand-gold text-[10px] font-black uppercase tracking-[0.5em] block mb-3">For Shops, Events & Gifting</span>
-            <h3 className="text-2xl md:text-3xl font-serif italic text-white leading-tight">Looking to order in bulk?</h3>
+            <div className="flex items-center justify-center md:justify-start gap-3 mb-3">
+              <span className="text-brand-gold font-mono text-xs tracking-wider">04</span>
+              <span className="text-brand-gold/80 text-[10px] font-black uppercase tracking-[0.4em]">For Shops, Events &amp; Gifting</span>
+            </div>
+            <h3 className="font-serif font-semibold text-2xl md:text-3xl text-white leading-tight">Looking to order in bulk?</h3>
           </div>
           <a
             href="https://wa.me/917054578781?text=Hi%2C%20I%27m%20interested%20in%20placing%20a%20bulk%20order."
@@ -155,12 +161,15 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
       {/* Spices Section - "Authentic Aromatic Masale" */}
       <section className="bg-gradient-to-b from-[#D8E2E0]/40 via-brand-cream to-brand-cream py-24 lg:py-32 overflow-hidden">
         <div className="max-w-[1400px] mx-auto px-6 sm:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
-            <div className="space-y-6">
-              <span className="text-brand-gold text-[10px] font-black uppercase tracking-[0.6em] block">The Spice Harvest</span>
-              <h2 className="text-4xl md:text-6xl font-serif italic text-brand-green leading-tight">Authentic <br className="hidden md:block" /> Aromatic Masale</h2>
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8 border-b border-brand-green/15 pb-6">
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <span className="text-brand-gold font-mono text-xs tracking-wider">05</span>
+                <span className="text-brand-green/50 text-[10px] font-black uppercase tracking-[0.3em]">The Spice Harvest</span>
+              </div>
+              <h2 className="font-serif font-semibold text-brand-green text-3xl md:text-4xl leading-tight">Authentic Aromatic Masale</h2>
             </div>
-            <p className="text-brand-green/70 text-lg font-normal max-w-sm">
+            <p className="text-brand-green/70 text-base max-w-sm">
               Discover our obsidian-grade spices, stone-ground to preserve heritage aromas and medicinal potency.
             </p>
           </div>
