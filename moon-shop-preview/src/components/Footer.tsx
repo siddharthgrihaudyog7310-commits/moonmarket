@@ -50,12 +50,8 @@ export default function Footer() {
             </Link>
             <div className="space-y-6">
               <p className="text-brand-cream/60 text-xs md:text-[13px] leading-relaxed max-w-sm font-medium uppercase tracking-[0.2em]">
-                Cultivating excellence. Sifting through the world's harvest to bring you the pinnacle of artisanal dry fruits and spices.
+                Dry fruits, whole spices and groceries, hand-weighed and packed in Lucknow — delivered pan-India.
               </p>
-              <div className="flex items-center gap-4 text-brand-gold">
-                <div className="h-px w-8 bg-brand-gold/40" />
-                <span className="text-[10px] font-bold uppercase tracking-[0.4em]">The New Standard</span>
-              </div>
             </div>
           </div>
           
@@ -65,14 +61,14 @@ export default function Footer() {
           <div className="lg:col-span-2 space-y-10">
             <h4 className="text-[11px] font-black uppercase tracking-[0.5em] text-brand-gold/80 flex items-center gap-3">
               <div className="w-1 h-1 bg-brand-gold rounded-full" />
-              Collections
+              Shop
             </h4>
             <ul className="space-y-4">
               {[
-                { name: 'Current Harvest', path: '/shop' },
-                { name: 'Our Provenance', path: '/about' },
-                { name: 'Bespoke Logistics', path: '/track' },
-                { name: 'Site Directory', path: '/sitemap' }
+                { name: 'All Products', path: '/shop' },
+                { name: 'About Us', path: '/about' },
+                { name: 'Track Order', path: '/track' },
+                { name: 'Sitemap', path: '/sitemap' }
               ].map((link) => (
                 <li key={link.name}>
                   <Link 
@@ -90,14 +86,14 @@ export default function Footer() {
           <div className="lg:col-span-2 space-y-10">
             <h4 className="text-[11px] font-black uppercase tracking-[0.5em] text-brand-gold/80 flex items-center gap-3">
               <div className="w-1 h-1 bg-brand-gold rounded-full" />
-              Assistance
+              Support
             </h4>
             <ul className="space-y-4">
               {[
-                { name: 'Connect with Concierge', path: '/contact' },
-                { name: 'Quality Warranties', path: '/terms' },
-                { name: 'Privacy Protocol', path: '/privacy' },
-                { name: 'Shipping Inquiry', path: '/shipping' }
+                { name: 'Contact Us', path: '/contact' },
+                { name: 'Terms of Service', path: '/terms' },
+                { name: 'Privacy Policy', path: '/privacy' },
+                { name: 'Shipping Info', path: '/shipping' }
               ].map((link) => (
                 <li key={link.name}>
                   <Link 
@@ -115,11 +111,11 @@ export default function Footer() {
           <div className="lg:col-span-3 lg:pl-12 space-y-12">
             <h4 className="text-[11px] font-black uppercase tracking-[0.5em] text-brand-gold/80 flex items-center gap-3">
               <div className="w-1 h-1 bg-brand-gold rounded-full" />
-              The Circle
+              Stay Updated
             </h4>
             <div className="space-y-8">
               <p className="text-[10px] text-brand-cream/40 font-bold uppercase tracking-[0.2em] leading-relaxed">
-                Join our collective for first access to rare harvests and limited editions.
+                Get an email when new stock or offers go live.
               </p>
               
               {subscribeState === 'success' ? (
@@ -178,18 +174,12 @@ export default function Footer() {
         <div className="pt-12 border-t border-brand-cream/5 flex flex-col md:flex-row justify-between items-center gap-10">
           <div className="flex flex-col md:flex-row items-center gap-6 md:gap-12">
             <p className="text-[10px] text-brand-cream/20 font-black tracking-[0.4em] uppercase">
-              © {currentYear} MOON. NATURALLY PURIFIED.
+              © {currentYear} Moon Spices &amp; Groceries. All rights reserved.
             </p>
             <div className="h-px w-8 bg-brand-cream/10 hidden md:block" />
             <Link to="/sitemap" className="text-[9px] text-brand-cream/20 font-black tracking-[0.4em] uppercase hover:text-brand-gold transition-colors">
               Sitemap
             </Link>
-          </div>
-          
-          <div className="flex items-center gap-4">
-            <span className="text-[10px] text-brand-gold font-black uppercase tracking-[0.4em] italic shadow-orange-900/10">
-              From the Orchard to the Apex
-            </span>
           </div>
         </div>
       </div>

@@ -1,13 +1,12 @@
 import { motion } from 'motion/react';
 import { MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { PRODUCTS, CATEGORIES, PALETTE } from '../data';
-import { Product } from '../types';
+import { CATEGORIES, PALETTE } from '../data';
 import ErrorBoundary from '../components/ErrorBoundary';
 import IntroSplash from '../components/IntroSplash';
 import StoryVideo from '../components/StoryVideo';
 
-export default function Home({ onAddToCart }: { onAddToCart: (product: Product) => void }) {
+export default function Home() {
   return (
     <div className="bg-brand-cream min-h-screen">
       <ErrorBoundary>
@@ -47,76 +46,41 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
         </div>
       </div>
 
-      {/* Hero Banner */}
-      <section className="bg-brand-cream py-20 sm:py-28 overflow-hidden">
+      {/* Hero Banner — text-only, no product photography, generous whitespace */}
+      <section className="bg-brand-cream py-24 sm:py-32">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="max-w-xl"
-            >
-              <span className="inline-block text-brand-gold font-bold tracking-[0.3em] uppercase text-[10px] mb-6">
-                Moon Spices &amp; Groceries, Lucknow
-              </span>
-              <h1 className="font-sans font-extrabold text-brand-green text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mb-6">
-                Hand-picked. Hand-packed. Nothing vague about it.
-              </h1>
-              <p className="text-brand-green/70 text-sm sm:text-base max-w-md mb-10">
-                No shortcuts, no filler, no unnamed "premium" claims — what's listed on this site is exactly what ships to your door.
-              </p>
-              <div className="flex flex-wrap items-center gap-4">
-                <Link
-                  to="/shop"
-                  className="bg-brand-green text-white px-8 py-4 font-bold uppercase text-[10px] tracking-[0.3em] hover:bg-brand-gold transition-colors"
-                >
-                  Shop the Catalog
-                </Link>
-                <a
-                  href="https://wa.me/917054578781?text=Hi%2C%20I%27m%20interested%20in%20placing%20a%20bulk%20order."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="border border-brand-green text-brand-green px-8 py-4 font-bold uppercase text-[10px] tracking-[0.3em] hover:bg-brand-green hover:text-white transition-colors"
-                >
-                  Order on WhatsApp
-                </a>
-              </div>
-            </motion.div>
-
-            {/* Real-product photo collage — gives the hero actual visual texture instead of flat typography */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-              className="hidden lg:grid grid-cols-2 gap-6 max-w-md mx-auto w-full"
-            >
-              {[
-                { product: PRODUCTS.find((p) => p.id === 'almonds'), color: PALETTE[1], rotate: -3, offset: '' },
-                { product: PRODUCTS.find((p) => p.id === 'jeera'), color: PALETTE[4], rotate: 2, offset: 'mt-10' },
-                { product: PRODUCTS.find((p) => p.id === 'pumpkin-seeds'), color: PALETTE[3], rotate: 2, offset: '-mt-4' },
-                { product: PRODUCTS.find((p) => p.id === 'kuttu-atta'), color: PALETTE[0], rotate: -2, offset: 'mt-6' },
-              ].map(({ product, color, rotate, offset }, i) =>
-                product ? (
-                  <Link
-                    key={product.id}
-                    to={`/product/${product.id}`}
-                    className={`group aspect-square p-6 sm:p-8 shadow-xl transition-transform duration-300 hover:-translate-y-1 hover:rotate-0 ${offset}`}
-                    style={{ backgroundColor: color, transform: `rotate(${rotate}deg)` }}
-                  >
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
-                      referrerPolicy="no-referrer"
-                    />
-                  </Link>
-                ) : (
-                  <div key={i} />
-                )
-              )}
-            </motion.div>
-          </div>
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-3xl mx-auto text-center border-t border-b border-brand-green/15 py-16 sm:py-20"
+          >
+            <span className="inline-block text-brand-gold font-bold tracking-[0.3em] uppercase text-[10px] mb-6">
+              Moon Spices &amp; Groceries, Lucknow
+            </span>
+            <h1 className="font-sans font-extrabold text-brand-green text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mb-6">
+              Hand-picked. Hand-packed. Nothing vague about it.
+            </h1>
+            <p className="text-brand-green/70 text-sm sm:text-base max-w-lg mx-auto mb-10">
+              No shortcuts, no filler, no unnamed "premium" claims — what's listed on this site is exactly what ships to your door.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <Link
+                to="/shop"
+                className="bg-brand-green text-white px-8 py-4 font-bold uppercase text-[10px] tracking-[0.3em] hover:bg-brand-gold transition-colors"
+              >
+                Shop the Catalog
+              </Link>
+              <a
+                href="https://wa.me/917054578781?text=Hi%2C%20I%27m%20interested%20in%20placing%20a%20bulk%20order."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border border-brand-green text-brand-green px-8 py-4 font-bold uppercase text-[10px] tracking-[0.3em] hover:bg-brand-green hover:text-white transition-colors"
+              >
+                Order on WhatsApp
+              </a>
+            </div>
+          </motion.div>
         </div>
       </section>
 
@@ -199,64 +163,23 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
         </div>
       </section>
 
-      {/* Whole Spices Section */}
-      <section className="bg-[#D8E2E0]/30 py-24 lg:py-32 overflow-hidden">
+      {/* Whole Spices Section — statement only, no product cards */}
+      <section className="bg-[#D8E2E0]/30 py-24 lg:py-28">
         <div className="max-w-[1400px] mx-auto px-6 sm:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8 border-b border-brand-green/15 pb-6">
-            <div className="space-y-4">
-              <span className="text-brand-gold text-[10px] font-black uppercase tracking-[0.3em] block">Whole Spices</span>
-              <h2 className="font-sans font-extrabold text-brand-green text-3xl md:text-4xl leading-tight">Buy it whole. Grind it at home.</h2>
-            </div>
-            <p className="text-brand-green/70 text-base max-w-sm">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="max-w-2xl mx-auto text-center"
+          >
+            <span className="text-brand-gold text-[10px] font-black uppercase tracking-[0.3em] block mb-4">Whole Spices</span>
+            <h2 className="font-sans font-extrabold text-brand-green text-3xl md:text-4xl leading-tight mb-6">
+              Buy it whole. Grind it at home.
+            </h2>
+            <p className="text-brand-green/70 text-base leading-relaxed mb-10">
               Pre-ground spice loses its aroma within weeks of being cracked open. Whole spice keeps it until you grind it — that's the whole reason we sell it this way.
             </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-20">
-            {PRODUCTS.filter(p => p.category === 'Whole Spices').slice(0, 6).map((product, idx) => (
-              <motion.div
-                key={product.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-              >
-                <div
-                  className="group relative aspect-[4/5] overflow-hidden mb-8 border border-brand-green/5 shadow-xl p-10"
-                  style={{ backgroundColor: PALETTE[idx % PALETTE.length] }}
-                >
-                  <Link to={`/product/${product.id}`} className="block h-full">
-                    <div className="absolute inset-0 bg-brand-green translate-y-full group-hover:translate-y-0 transition-transform duration-700 z-10 opacity-10 pointer-events-none" />
-                    <img
-                      src={product.image}
-                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-1000"
-                      alt={product.name}
-                      referrerPolicy="no-referrer"
-                    />
-                  </Link>
-                  <div className="absolute bottom-0 left-0 right-0 p-8 z-20 bg-gradient-to-t from-brand-green/90 to-transparent sm:translate-y-full sm:group-hover:translate-y-0 transition-transform duration-500">
-                    <button
-                      onClick={() => onAddToCart(product)}
-                      className="w-full py-4 bg-brand-gold text-white font-bold uppercase text-[10px] tracking-[0.3em] hover:bg-white hover:text-brand-gold transition-colors"
-                    >
-                      Add to Cart
-                    </button>
-                  </div>
-                </div>
-                <div className="flex justify-between items-start">
-                  <div>
-                    <Link to={`/product/${product.id}`}>
-                      <h4 className="text-lg font-sans font-semibold text-brand-green group-hover:text-brand-gold transition-colors leading-tight mb-1 truncate">{product.name}</h4>
-                    </Link>
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-brand-green/30">{product.category}</p>
-                  </div>
-                  <p className="text-base font-sans font-bold text-brand-green/60 uppercase tracking-wider">₹{product.price}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          <div className="mt-24 text-center">
             <Link
               to="/shop?category=Whole Spices"
               className="group relative inline-block bg-brand-green text-white px-16 py-7 rounded-none font-black uppercase text-[10px] tracking-[0.5em] overflow-hidden shadow-2xl"
@@ -264,7 +187,7 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
               <span className="relative z-10">See All Whole Spices</span>
               <div className="absolute inset-0 bg-brand-gold translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
             </Link>
-          </div>
+          </motion.div>
         </div>
       </section>
 

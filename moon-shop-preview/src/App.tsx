@@ -72,7 +72,7 @@ export default function App() {
 
           <main className="flex-grow">
             <Routes>
-              <Route path="/" element={<Home onAddToCart={handleAddToCart} />} />
+              <Route path="/" element={<Home />} />
               <Route path="/shop" element={<Shop onAddToCart={handleAddToCart} />} />
               <Route path="/product/:id" element={<ProductDetails onAddToCart={handleAddToCart} />} />
               <Route path="/checkout" element={<Checkout cart={cart} onClearCart={handleClearCart} />} />
