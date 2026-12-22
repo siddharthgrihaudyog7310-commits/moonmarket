@@ -94,7 +94,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'moon-dry-dates',
     name: 'Moon Dry Fruits Dry Dates',
-    category: 'Dry Dates',
+    category: 'Dry Fruits',
     description:
       "Moon Dry Fruits Dry Dates are naturally sun-dried to preserve their deep caramel sweetness and soft, chewy texture. A traditional favourite, they're perfect for snacking, festive sweets, or adding to your daily diet as a natural energy boost.",
     price: 280,
@@ -416,6 +416,5 @@ export const CATEGORIES = [
   { name: 'Seeds', image: '/products/pumpkin-seeds-100g.png' },
   { name: 'Dry Fruits', image: '/products/almonds-250g.png' },
   { name: 'Speciality Flours', image: '/products/kuttu-atta.png' },
-  { name: 'Dry Dates', image: '/products/dry-dates.png' },
   { name: 'Combos', image: '/products/combo-almonds-cashews.png' },
 ];
