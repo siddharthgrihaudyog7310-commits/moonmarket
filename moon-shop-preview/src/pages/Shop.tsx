@@ -68,10 +68,7 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
       <div className="max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12">
         {/* Top bar */}
         <div className="flex flex-col md:flex-row justify-between items-end md:items-center gap-6 mb-12 pb-8 border-b border-brand-green/15">
-          <div className="flex items-center gap-3">
-            <span className="text-brand-gold font-mono text-xs tracking-wider">01</span>
-            <h1 className="font-serif font-semibold text-brand-green text-3xl lg:text-4xl">Shop</h1>
-          </div>
+          <h1 className="font-sans font-extrabold text-brand-green text-3xl lg:text-4xl">Shop</h1>
 
           <div className="flex flex-wrap items-center gap-8 text-[10px] font-bold uppercase tracking-[0.2em] text-brand-green/40">
             <span>{filteredProducts.length} Products</span>
@@ -105,12 +102,21 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
           </div>
         </div>
 
-        {/* Category Tabs — single bordered segmented control */}
-        <div className="flex items-center gap-3 mb-6">
-          <span className="text-brand-gold font-mono text-xs tracking-wider">02</span>
-          <h3 className="font-serif font-semibold text-brand-green text-xl">Categories</h3>
-        </div>
-        <div className="flex overflow-x-auto mb-14 border border-brand-green/15 divide-x divide-brand-green/15 scrollbar-none">
+        {/* Category Tabs — rounded pill filters */}
+        <h3 className="font-sans font-bold text-brand-green text-lg mb-5">Categories</h3>
+        <div className="flex flex-wrap gap-3 mb-14">
+          <button
+            onClick={() => setSearchParams({})}
+            style={activeCategory === 'All' ? { backgroundColor: '#1B3022' } : undefined}
+            className={`flex items-center gap-2 px-6 py-3 rounded-full text-center whitespace-nowrap transition-all ${
+              activeCategory === 'All'
+                ? 'text-white shadow-md'
+                : 'text-brand-green/60 bg-white border border-brand-green/15 hover:border-brand-green/40'
+            }`}
+          >
+            <span className="text-[12px] font-bold uppercase tracking-[0.12em]">All</span>
+            <span className="font-mono text-[10px] opacity-60">{PRODUCTS.length}</span>
+          </button>
           {CATEGORIES.map(cat => {
             const count = PRODUCTS.filter((p) => p.category === cat.name).length;
             const isActive = activeCategory === cat.name;
@@ -119,12 +125,14 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
                 key={cat.name}
                 onClick={() => setSearchParams({ category: cat.name })}
                 style={isActive ? { backgroundColor: CATEGORY_COLORS[cat.name] } : undefined}
-                className={`shrink-0 flex-1 flex items-center justify-center gap-2 px-6 py-4 text-center whitespace-nowrap transition-colors ${
-                  isActive ? 'text-brand-green' : 'text-brand-green/55 hover:bg-brand-green/5'
+                className={`flex items-center gap-2 px-6 py-3 rounded-full text-center whitespace-nowrap transition-all ${
+                  isActive
+                    ? 'text-brand-green shadow-md scale-[1.03]'
+                    : 'text-brand-green/60 bg-white border border-brand-green/15 hover:border-brand-green/40'
                 }`}
               >
                 <span className="text-[12px] font-bold uppercase tracking-[0.12em]">{cat.name}</span>
-                <span className={`font-mono text-[10px] ${isActive ? 'opacity-60' : 'opacity-50'}`}>{count}</span>
+                <span className="font-mono text-[10px] opacity-60">{count}</span>
               </button>
             );
           })}
@@ -158,7 +166,7 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
                         className="w-2.5 h-2.5 rounded-full shrink-0"
                         style={{ backgroundColor: CATEGORY_COLORS[items[0].category] }}
                       />
-                      <h3 className="font-serif font-semibold text-brand-green text-lg">{key}</h3>
+                      <h3 className="font-sans font-bold text-brand-green text-lg">{key}</h3>
                       {items.length > 1 && (
                         <span className="font-mono text-[10px] text-brand-green/35 uppercase tracking-wider">
                           {items.length} varieties
@@ -166,24 +174,20 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
                       )}
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
-                      {items.map((product) => {
-                        const idx = filteredProducts.findIndex((p) => p.id === product.id);
-                        return (
-                          <motion.div
-                            layout
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            key={product.id}
-                          >
-                            <ProductCard
-                              product={product}
-                              index={idx}
-                              onAddToCart={onAddToCart}
-                            />
-                          </motion.div>
-                        );
-                      })}
+                      {items.map((product) => (
+                        <motion.div
+                          layout
+                          initial={{ opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0 }}
+                          key={product.id}
+                        >
+                          <ProductCard
+                            product={product}
+                            onAddToCart={onAddToCart}
+                          />
+                        </motion.div>
+                      ))}
                     </div>
                   </div>
                 ))}
@@ -192,7 +196,7 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
               <div className="border border-brand-green/15 p-20 text-center">
                 {categoryIsEmpty ? (
                   <>
-                    <p className="font-serif font-semibold text-brand-green text-2xl">This collection is coming soon.</p>
+                    <p className="font-sans font-extrabold text-brand-green text-2xl">This collection is coming soon.</p>
                     <p className="mt-4 text-brand-green/50 text-xs font-medium">
                       We're preparing this range — message us on{' '}
                       <a href="https://wa.me/917054578781" target="_blank" rel="noopener noreferrer" className="text-brand-gold underline">
@@ -203,7 +207,7 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
                   </>
                 ) : (
                   <>
-                    <p className="font-serif font-semibold text-brand-green text-2xl">No items match your refined selection.</p>
+                    <p className="font-sans font-extrabold text-brand-green text-2xl">No items match your refined selection.</p>
                     <button
                       onClick={() => setSearchParams({})}
                       className="mt-8 text-brand-gold text-[10px] font-black uppercase tracking-widest border-b border-brand-gold/20 pb-1"

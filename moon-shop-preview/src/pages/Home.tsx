@@ -1,11 +1,12 @@
 import { motion } from 'motion/react';
-import { MessageCircle } from 'lucide-react';
+import { MessageCircle, Instagram } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PRODUCTS, CATEGORIES, PALETTE } from '../data';
 import { Product } from '../types';
 import ErrorBoundary from '../components/ErrorBoundary';
 import IntroSplash from '../components/IntroSplash';
 import StoryVideo from '../components/StoryVideo';
+import ProductCard from '../components/ProductCard';
 
 export default function Home({ onAddToCart }: { onAddToCart: (product: Product) => void }) {
   return (
@@ -137,6 +138,36 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
                 </Link>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Bestsellers — real isBestseller-flagged products, horizontal scroll for a livelier feel */}
+      <section className="pb-20 lg:pb-28 bg-brand-cream">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
+          <div className="flex items-end justify-between gap-6 border-b border-brand-green/15 pb-6 mb-8">
+            <h2 className="font-sans font-extrabold text-brand-green text-2xl sm:text-3xl">Bestsellers</h2>
+            <Link
+              to="/shop"
+              className="hidden sm:inline text-brand-green/60 hover:text-brand-gold text-[10px] font-bold uppercase tracking-[0.3em] transition-colors"
+            >
+              View All
+            </Link>
+          </div>
+
+          <div className="flex gap-5 overflow-x-auto pb-2 snap-x snap-mandatory scrollbar-hide">
+            {PRODUCTS.filter((p) => p.isBestseller).map((product, idx) => (
+              <motion.div
+                key={product.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.08 }}
+                className="snap-start shrink-0 w-[240px] sm:w-[260px]"
+              >
+                <ProductCard product={product} onAddToCart={onAddToCart} />
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
@@ -299,6 +330,29 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
               <div className="absolute inset-0 bg-brand-gold translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* Instagram follow — real handle, no fabricated posts or reviews */}
+      <section className="bg-brand-cream py-16 lg:py-20">
+        <div className="max-w-[1400px] mx-auto px-6 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left border-t border-b border-brand-green/15 py-12">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-full bg-brand-green/5 flex items-center justify-center shrink-0">
+              <Instagram className="text-brand-green" size={20} strokeWidth={1.5} />
+            </div>
+            <div>
+              <h3 className="font-sans font-extrabold text-brand-green text-xl">Follow along on Instagram</h3>
+              <p className="text-brand-green/60 text-sm">New arrivals, restocks and what's happening in the store.</p>
+            </div>
+          </div>
+          <a
+            href="https://www.instagram.com/moon_spices_groceries"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 border border-brand-green text-brand-green px-8 py-4 font-bold uppercase text-[10px] tracking-[0.3em] hover:bg-brand-green hover:text-white transition-colors shrink-0"
+          >
+            @moon_spices_groceries
+          </a>
         </div>
       </section>
 

@@ -5,34 +5,36 @@ import { CATEGORY_COLORS } from '../data';
 
 interface ProductCardProps {
   product: Product;
-  index?: number;
   onAddToCart: (product: Product) => void;
 }
 
-export default function ProductCard({ product, index, onAddToCart }: ProductCardProps) {
+export default function ProductCard({ product, onAddToCart }: ProductCardProps) {
   const tileColor = CATEGORY_COLORS[product.category] ?? '#F3E4C0';
+  const discountPct = product.originalPrice
+    ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
+    : null;
+
   return (
-    <div className="group relative flex flex-col h-full border border-brand-green/12 hover:border-brand-green/35 transition-colors bg-brand-cream">
+    <div className="group relative flex flex-col h-full rounded-2xl bg-white shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden">
       <div
-        className="relative aspect-square overflow-hidden border-b border-brand-green/12"
+        className="relative aspect-square overflow-hidden"
         style={{ backgroundColor: tileColor }}
       >
-        {typeof index === 'number' && (
-          <span className="absolute top-0 left-0 font-mono text-[10px] text-brand-green/30 px-2.5 py-2 z-10">
-            {String(index + 1).padStart(2, '0')}
+        {discountPct ? (
+          <span className="absolute top-3 left-3 bg-brand-green text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full z-10">
+            {discountPct}% OFF
           </span>
-        )}
-        {product.isBestseller && (
-          <span className="absolute top-2.5 right-2.5 border border-brand-gold/40 text-brand-gold text-[8px] font-bold uppercase tracking-wider px-2 py-1 z-10">
+        ) : product.isBestseller ? (
+          <span className="absolute top-3 left-3 bg-brand-gold text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full z-10">
             Bestseller
           </span>
-        )}
+        ) : null}
 
         <Link to={`/product/${product.id}`} className="block h-full p-10">
           <img
             src={product.image}
             alt={product.name}
-            className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+            className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-110"
             referrerPolicy="no-referrer"
           />
         </Link>
@@ -58,7 +60,7 @@ export default function ProductCard({ product, index, onAddToCart }: ProductCard
             onClick={() => onAddToCart(product)}
             id={`add-to-cart-${product.id}`}
             aria-label={`Add ${product.name} to cart`}
-            className="w-8 h-8 shrink-0 flex items-center justify-center border border-brand-green/20 text-brand-green hover:bg-brand-green hover:text-white hover:border-brand-green transition-colors"
+            className="w-8 h-8 shrink-0 flex items-center justify-center rounded-full bg-brand-green/5 text-brand-green hover:bg-brand-green hover:text-white transition-colors"
           >
             <Plus size={14} strokeWidth={2.5} />
           </button>
