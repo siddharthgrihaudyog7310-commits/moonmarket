@@ -137,6 +137,8 @@ export default function ProductDetails({ onAddToCart }: { onAddToCart: (product:
               <img
                 src={imageFor(product, selectedWeight)}
                 alt={product.name}
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
               />
             </button>
@@ -289,7 +291,7 @@ export default function ProductDetails({ onAddToCart }: { onAddToCart: (product:
                   style={{ backgroundColor: CATEGORY_COLORS[p.category] ?? '#F3E4C0' }}
                   className="aspect-square border border-brand-green/5 overflow-hidden mb-6 relative p-8"
                 >
-                  <img src={p.image} className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105" alt={p.name} />
+                  <img src={p.image} loading="lazy" decoding="async" className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105" alt={p.name} />
                 </div>
                 <h4 className="text-lg font-sans font-semibold text-brand-green group-hover:text-brand-gold transition-colors leading-tight mb-1">{p.name}</h4>
                 <p className="text-base font-sans font-bold text-brand-green/60 uppercase tracking-wider">₹{p.price}</p>

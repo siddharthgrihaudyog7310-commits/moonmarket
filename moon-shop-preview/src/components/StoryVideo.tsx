@@ -1,4 +1,25 @@
+import { useEffect, useRef, useState } from 'react';
+
 export default function StoryVideo() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '300px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section className="bg-[#F0D9C7]/40 py-24 lg:py-32">
       <div className="max-w-[1400px] mx-auto px-6 sm:px-8">
@@ -13,16 +34,30 @@ export default function StoryVideo() {
             </p>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[340px] aspect-[640/1148] bg-black shadow-2xl overflow-hidden">
-            <video
-              src="/videos/our-story.mp4"
-              poster="/videos/our-story-poster.jpg"
-              autoPlay
-              muted
-              loop
-              playsInline
-              className="w-full h-full object-cover"
-            />
+          <div
+            ref={containerRef}
+            className="relative mx-auto w-full max-w-[340px] aspect-[640/1148] bg-black shadow-2xl overflow-hidden"
+          >
+            {inView ? (
+              <video
+                src="/videos/our-story.mp4"
+                poster="/videos/our-story-poster.jpg"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <img
+                src="/videos/our-story-poster.jpg"
+                alt="Moon Spices & Groceries — packing process"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
+            )}
           </div>
         </div>
       </div>

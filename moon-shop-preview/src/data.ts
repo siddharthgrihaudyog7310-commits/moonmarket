@@ -12,7 +12,7 @@ export const PRODUCTS: Product[] = [
     price: 880,
     originalPrice: 1100,
     weightOptions: ['250g Each'],
-    image: '/products/combo-almonds-cashews.png',
+    image: '/products/combo-almonds-cashews.webp',
     isBestseller: true,
     additionalInfo: [
       '250g Premium Almonds + 250g Whole Cashews',
@@ -31,8 +31,8 @@ export const PRODUCTS: Product[] = [
     price: 550,
     weightOptions: ['250g', '500g'],
     pricesByWeight: { '250g': 550, '500g': 1100 },
-    image: '/products/almonds-250g.png',
-    imagesByWeight: { '250g': '/products/almonds-250g.png', '500g': '/products/almonds-500g.png' },
+    image: '/products/almonds-250g.webp',
+    imagesByWeight: { '250g': '/products/almonds-250g.webp', '500g': '/products/almonds-500g.webp' },
     isBestseller: true,
     additionalInfo: [
       'Rich source of Vitamin E',
@@ -51,11 +51,11 @@ export const PRODUCTS: Product[] = [
     price: 100,
     weightOptions: ['50g', '100g', '500g'],
     pricesByWeight: { '50g': 100, '100g': 200, '500g': 1000 },
-    image: '/products/california-almonds-50g.png',
+    image: '/products/california-almonds-50g.webp',
     imagesByWeight: {
-      '50g': '/products/california-almonds-50g.png',
-      '100g': '/products/california-almonds-100g.png',
-      '500g': '/products/california-almonds-500g.png',
+      '50g': '/products/california-almonds-50g.webp',
+      '100g': '/products/california-almonds-100g.webp',
+      '500g': '/products/california-almonds-500g.webp',
     },
     additionalInfo: [
       'Rich source of Vitamin E',
@@ -73,7 +73,7 @@ export const PRODUCTS: Product[] = [
       "Badam Sonora is a premium almond variety prized for its bold flavour and firm bite. Hand-sorted and packed fresh in a 250g pack.",
     price: 650,
     weightOptions: ['250g'],
-    image: '/products/badam-sonora-250g.png',
+    image: '/products/badam-sonora-250g.webp',
     additionalInfo: [
       'Rich source of Vitamin E',
       'High in protein & fibre',
@@ -90,7 +90,7 @@ export const PRODUCTS: Product[] = [
       "Almonds Jumbo are extra-large, hand-picked almonds for those who want more nut in every bite. Packed fresh in a 500g pack.",
     price: 1100,
     weightOptions: ['500g'],
-    image: '/products/almonds-jumbo-500g.png',
+    image: '/products/almonds-jumbo-500g.webp',
     additionalInfo: [
       'Rich source of Vitamin E',
       'High in protein & fibre',
@@ -107,8 +107,8 @@ export const PRODUCTS: Product[] = [
     price: 550,
     weightOptions: ['250g', '500g'],
     pricesByWeight: { '250g': 550, '500g': 1100 },
-    image: '/products/cashews-250g.png',
-    imagesByWeight: { '250g': '/products/cashews-250g.png', '500g': '/products/cashews-500g.png' },
+    image: '/products/cashews-250g.webp',
+    imagesByWeight: { '250g': '/products/cashews-250g.webp', '500g': '/products/cashews-500g.webp' },
     isBestseller: true,
     additionalInfo: [
       'Good source of healthy fats',
@@ -125,7 +125,7 @@ export const PRODUCTS: Product[] = [
       "Our Golden Raisins are sun-dried and hand-cleaned to bring out their natural sweetness and soft, juicy bite. A versatile pantry staple, perfect for snacking, baking, or finishing off your favourite festive dishes.",
     price: 350,
     weightOptions: ['250g'],
-    image: '/products/raisins.png',
+    image: '/products/raisins.webp',
     additionalInfo: [
       'Naturally sweet — no added sugar',
       'Good source of iron & potassium',
@@ -141,7 +141,7 @@ export const PRODUCTS: Product[] = [
       "Our Dried Figs (Anjeer) are naturally sun-dried to bring out their rich, honeyed sweetness and soft, chewy texture. A wholesome everyday snack, perfect for gifting or adding to your daily diet.",
     price: 350,
     weightOptions: ['250g'],
-    image: '/products/dry-figs.png',
+    image: '/products/dry-figs.webp',
     additionalInfo: [
       'Naturally sweet — no added sugar',
       'Good source of dietary fibre',
@@ -157,7 +157,7 @@ export const PRODUCTS: Product[] = [
       "Moon Dry Fruits Dry Dates are naturally sun-dried to preserve their deep caramel sweetness and soft, chewy texture. A traditional favourite, they're perfect for snacking, festive sweets, or adding to your daily diet as a natural energy boost.",
     price: 280,
     weightOptions: ['250g'],
-    image: '/products/dry-dates.png',
+    image: '/products/dry-dates.webp',
     isBestseller: true,
     additionalInfo: [
       'Naturally sweet — no added sugar',
@@ -175,8 +175,8 @@ export const PRODUCTS: Product[] = [
     price: 120,
     weightOptions: ['100g', '250g'],
     pricesByWeight: { '100g': 120, '250g': 300 },
-    image: '/products/chia-seeds-100g.png',
-    imagesByWeight: { '100g': '/products/chia-seeds-100g.png', '250g': '/products/chia-seeds-250g.png' },
+    image: '/products/chia-seeds-100g.webp',
+    imagesByWeight: { '100g': '/products/chia-seeds-100g.webp', '250g': '/products/chia-seeds-250g.webp' },
     additionalInfo: [
       'Rich in omega-3 fatty acids',
       'High in dietary fibre',
@@ -192,7 +192,7 @@ export const PRODUCTS: Product[] = [
       'Our Musk Melon Seeds are cleaned and hand-sorted for a light, crunchy bite. A nutritious addition to salads, trail mixes, or enjoyed on their own as a healthy snack.',
     price: 150,
     weightOptions: ['100g'],
-    image: '/products/musk-melon-seeds.png',
+    image: '/products/musk-melon-seeds.webp',
     additionalInfo: [
       'Good source of healthy fats',
       'Rich in magnesium',
@@ -208,7 +208,7 @@ export const PRODUCTS: Product[] = [
       'Our Melon Seeds are naturally cleaned and sorted for a crisp, nutty bite. Perfect for snacking, garnishing, or adding to your favourite recipes for extra crunch and nutrition.',
     price: 130,
     weightOptions: ['100g'],
-    image: '/products/melon-seeds.png',
+    image: '/products/melon-seeds.webp',
     additionalInfo: [
       'Good source of healthy fats & protein',
       'Rich in magnesium & zinc',
@@ -225,8 +225,8 @@ export const PRODUCTS: Product[] = [
     price: 60,
     weightOptions: ['100g', '250g'],
     pricesByWeight: { '100g': 60, '250g': 150 },
-    image: '/products/til-kala.png',
-    imagesByWeight: { '100g': '/products/til-kala.png', '250g': '/products/til-kala-250g.png' },
+    image: '/products/til-kala.webp',
+    imagesByWeight: { '100g': '/products/til-kala.webp', '250g': '/products/til-kala-250g.webp' },
     additionalInfo: [
       'Rich in calcium & iron',
       'Good source of healthy fats',
@@ -243,8 +243,8 @@ export const PRODUCTS: Product[] = [
     price: 140,
     weightOptions: ['100g', '250g'],
     pricesByWeight: { '100g': 140, '250g': 350 },
-    image: '/products/pumpkin-seeds-100g.png',
-    imagesByWeight: { '100g': '/products/pumpkin-seeds-100g.png', '250g': '/products/pumpkin-seeds-250g.png' },
+    image: '/products/pumpkin-seeds-100g.webp',
+    imagesByWeight: { '100g': '/products/pumpkin-seeds-100g.webp', '250g': '/products/pumpkin-seeds-250g.webp' },
     additionalInfo: [
       'Rich in magnesium & zinc',
       'Good source of plant protein',
@@ -260,7 +260,7 @@ export const PRODUCTS: Product[] = [
       'Our Flax Seeds are cleaned and hand-sorted, naturally rich in fibre and omega-3s. Add them to rotis, smoothies, or your daily diet for an easy nutritional boost.',
     price: 70,
     weightOptions: ['100g'],
-    image: '/products/flax-seeds.png',
+    image: '/products/flax-seeds.webp',
     additionalInfo: [
       'Rich in omega-3 fatty acids',
       'High in dietary fibre',
@@ -279,8 +279,8 @@ export const PRODUCTS: Product[] = [
     price: 130,
     weightOptions: ['100g', '250g'],
     pricesByWeight: { '250g': 150 },
-    image: '/products/jeera-100g.png',
-    imagesByWeight: { '250g': '/products/jeera-250g.png' },
+    image: '/products/jeera-100g.webp',
+    imagesByWeight: { '250g': '/products/jeera-250g.webp' },
     isBestseller: true,
     additionalInfo: ['Warm, earthy aroma', 'Kitchen essential', 'Cleaned & sorted', 'No additives'],
   },
@@ -292,7 +292,7 @@ export const PRODUCTS: Product[] = [
       'Our Sarso Kali (Black Mustard Seeds) has a pungent, nutty bite once tempered in hot oil. A South Indian and Bengali kitchen essential.',
     price: 20,
     weightOptions: ['100g'],
-    image: '/products/sarso-kali-100g.png',
+    image: '/products/sarso-kali-100g.webp',
     additionalInfo: ['Pungent, nutty flavour', 'South Indian & Bengali staple', 'Cleaned & sorted', 'No additives'],
   },
   {
@@ -303,7 +303,7 @@ export const PRODUCTS: Product[] = [
       'Our Rai (Mustard Seeds) is an everyday tempering spice with a sharp, pungent flavour that mellows into a nutty warmth when cooked in hot oil.',
     price: 40,
     weightOptions: ['100g'],
-    image: '/products/rai-100g.png',
+    image: '/products/rai-100g.webp',
     additionalInfo: ['Sharp, pungent flavour', 'Everyday tempering spice', 'Cleaned & sorted', 'No additives'],
   },
   {
@@ -314,7 +314,7 @@ export const PRODUCTS: Product[] = [
       'Our Sounf Maheen (fine fennel seeds) has a sweet, delicate aroma. Enjoyed after meals as a mouth freshener, or used to add gentle sweetness to curries and teas.',
     price: 80,
     weightOptions: ['100g'],
-    image: '/products/sounf-maheen-100g.png',
+    image: '/products/sounf-maheen-100g.webp',
     additionalInfo: ['Sweet, delicate aroma', 'Popular after-meal freshener', 'Cleaned & sorted', 'No additives'],
   },
   {
@@ -325,7 +325,7 @@ export const PRODUCTS: Product[] = [
       'Our Sauf Moti (large fennel seeds) has a bold, sweet aroma with a bigger, crunchier bite than fine fennel. Popular as a mouth freshener or brewed into a soothing tea.',
     price: 60,
     weightOptions: ['100g'],
-    image: '/products/sauf-moti-100g.png',
+    image: '/products/sauf-moti-100g.webp',
     additionalInfo: ['Bold, sweet aroma', 'Large, crunchy seeds', 'Cleaned & sorted', 'No additives'],
   },
   {
@@ -336,7 +336,7 @@ export const PRODUCTS: Product[] = [
       'Our Sarso Peeli (Yellow Mustard Seeds) brings a sharp, tangy bite. A staple tempering spice across Indian kitchens, essential for pickles, dals, and curries.',
     price: 30,
     weightOptions: ['100g'],
-    image: '/products/sarso-peeli-100g.png',
+    image: '/products/sarso-peeli-100g.webp',
     additionalInfo: ['Sharp, tangy flavour', 'Essential tempering spice', 'Cleaned & sorted', 'No additives'],
   },
   {
@@ -347,7 +347,7 @@ export const PRODUCTS: Product[] = [
       'Our Posta Dana (Poppy Seeds) has a mild, nutty flavour. Used to thicken and enrich gravies, or roasted for garnishing sweets and snacks.',
     price: 300,
     weightOptions: ['100g'],
-    image: '/products/posta-dana-100g.png',
+    image: '/products/posta-dana-100g.webp',
     additionalInfo: ['Mild, nutty flavour', 'Used to enrich gravies', 'Cleaned & sorted', 'No additives'],
   },
   {
@@ -358,7 +358,7 @@ export const PRODUCTS: Product[] = [
       'Our Ajwain (Carrom Seeds) has a sharp, thyme-like aroma and a warm, slightly bitter bite. A classic tempering spice in Indian cooking, and a traditional favourite for digestive teas.',
     price: 60,
     weightOptions: ['100g'],
-    image: '/products/ajwain-100g.png',
+    image: '/products/ajwain-100g.webp',
     additionalInfo: ['Sharp, aromatic flavour', 'Popular in tempering & parathas', 'Cleaned & sorted', 'No additives'],
   },
   {
@@ -369,7 +369,7 @@ export const PRODUCTS: Product[] = [
       'Our Kalonji (Nigella Seeds) has a sharp, peppery bite with subtle onion-like notes. A classic tempering spice for naan, pickles, and vegetable curries.',
     price: 60,
     weightOptions: ['100g'],
-    image: '/products/kalonji-100g.png',
+    image: '/products/kalonji-100g.webp',
     additionalInfo: ['Sharp, peppery flavour', 'Popular in pickles & naan', 'Cleaned & sorted', 'No additives'],
   },
   {
@@ -380,7 +380,7 @@ export const PRODUCTS: Product[] = [
       'Our Kali Mirch (whole black peppercorns) has a sharp, woody heat. A universal kitchen essential for seasoning, tempering, and finishing dishes.',
     price: 160,
     weightOptions: ['100g'],
-    image: '/products/kali-mirch.png',
+    image: '/products/kali-mirch.webp',
     additionalInfo: ['Sharp, woody heat', 'Universal seasoning essential', 'Cleaned & sorted', 'No additives'],
   },
   {
@@ -391,7 +391,7 @@ export const PRODUCTS: Product[] = [
       'Our Chilli Whole (dried red chillies) brings a deep, smoky heat to tempering, curries, and pickles. Sun-dried and hand-sorted for consistent colour and spice.',
     price: 60,
     weightOptions: ['100g'],
-    image: '/products/chilli-whole-100g.png',
+    image: '/products/chilli-whole-100g.webp',
     additionalInfo: ['Deep, smoky heat', 'Popular in tempering & pickles', 'Cleaned & sorted', 'No additives'],
   },
   {
@@ -402,7 +402,7 @@ export const PRODUCTS: Product[] = [
       'Our Coriander Whole has a mild, citrusy aroma and is a base spice for countless Indian curries and masalas. Dry roast and grind fresh for the best flavour.',
     price: 100,
     weightOptions: ['250g'],
-    image: '/products/coriander-whole-250g.png',
+    image: '/products/coriander-whole-250g.webp',
     additionalInfo: ['Mild, citrusy aroma', 'Base spice for curries & masalas', 'Cleaned & sorted', 'No additives'],
   },
   {
@@ -416,7 +416,7 @@ export const PRODUCTS: Product[] = [
       'Our Garam Masala Whole is a fragrant blend of whole spices — cinnamon, cloves, star anise, black pepper, cardamom, bay leaf and more — for tempering and slow-cooked dishes.',
     price: 150,
     weightOptions: ['100g'],
-    image: '/products/garam-masala-whole-100g.png',
+    image: '/products/garam-masala-whole-100g.webp',
     additionalInfo: ['Fragrant whole-spice blend', 'For tempering & slow cooking', 'Cleaned & sorted', 'No additives'],
   },
   {
@@ -427,7 +427,7 @@ export const PRODUCTS: Product[] = [
       "Our Kuttu Atta (buckwheat flour) is milled from premium buckwheat for a fine, soft texture — perfect for vrat/fasting recipes like puris and parathas, or as a gluten-free flour for everyday cooking.",
     price: 180,
     weightOptions: ['250g'],
-    image: '/products/kuttu-atta.png',
+    image: '/products/kuttu-atta.webp',
     additionalInfo: [
       'Naturally gluten-free',
       'Good source of protein & fibre',
@@ -443,7 +443,7 @@ export const PRODUCTS: Product[] = [
       "Our Singhara Atta (water chestnut flour) is ground fresh for a light, delicate texture — a traditional favourite for vrat/fasting meals, giving puris and pakoras their signature crisp bite.",
     price: 100,
     weightOptions: ['250g'],
-    image: '/products/singhara-atta.png',
+    image: '/products/singhara-atta.webp',
     additionalInfo: [
       'Naturally gluten-free',
       'Good source of potassium',
@@ -470,11 +470,11 @@ export function imageFor(product: Product, weight?: string): string {
 }
 
 export const CATEGORIES = [
-  { name: 'Whole Spices', image: '/products/jeera-100g.png' },
-  { name: 'Seeds', image: '/products/pumpkin-seeds-100g.png' },
-  { name: 'Dry Fruits', image: '/products/almonds-250g.png' },
-  { name: 'Speciality Flours', image: '/products/kuttu-atta.png' },
-  { name: 'Combos', image: '/products/combo-almonds-cashews.png' },
+  { name: 'Whole Spices', image: '/products/jeera-100g.webp' },
+  { name: 'Seeds', image: '/products/pumpkin-seeds-100g.webp' },
+  { name: 'Dry Fruits', image: '/products/almonds-250g.webp' },
+  { name: 'Speciality Flours', image: '/products/kuttu-atta.webp' },
+  { name: 'Combos', image: '/products/combo-almonds-cashews.webp' },
 ];
 
 /** Shared pastel palette used to give each category a colorful identity across the site. */

@@ -34,6 +34,8 @@ export default function ProductCard({ product, onAddToCart }: ProductCardProps) 
           <img
             src={product.image}
             alt={product.name}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-110"
             referrerPolicy="no-referrer"
           />

@@ -35,6 +35,7 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
                   <img
                     src={cat.image}
                     alt={cat.name}
+                    decoding="async"
                     className="w-full h-full object-contain"
                     referrerPolicy="no-referrer"
                   />
@@ -129,6 +130,8 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
                   <img
                     src={cat.image}
                     alt={cat.name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-16 h-16 sm:w-20 sm:h-20 object-contain group-hover:scale-105 transition-transform duration-500"
                     referrerPolicy="no-referrer"
                   />
@@ -227,6 +230,8 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
                       src={product.image}
                       className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-1000"
                       alt={product.name}
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                     />
                   </Link>
@@ -296,6 +301,8 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
                       src={product.image}
                       className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-1000"
                       alt={product.name}
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                     />
                   </Link>

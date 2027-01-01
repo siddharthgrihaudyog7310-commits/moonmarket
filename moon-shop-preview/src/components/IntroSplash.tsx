@@ -36,18 +36,20 @@ export default function IntroSplash() {
         >
           <div className="flex flex-col items-center px-6">
             <motion.img
-              src="/logo-full.png"
+              src="/logo-full.webp"
               alt="Moon Spices & Groceries"
+              fetchPriority="high"
+              decoding="async"
               initial={{ opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
               className="w-[200px] sm:w-[280px]"
             />
             <motion.div
-              initial={{ width: 0 }}
-              animate={{ width: 120 }}
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
               transition={{ delay: 1.1, duration: 0.6, ease: 'easeOut' }}
-              className="h-px bg-brand-gold mt-8"
+              className="h-px w-[120px] bg-brand-gold mt-8 origin-left"
             />
             <motion.span
               initial={{ opacity: 0, y: 10 }}

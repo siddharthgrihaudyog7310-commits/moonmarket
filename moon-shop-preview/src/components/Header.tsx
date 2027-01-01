@@ -55,8 +55,10 @@ export default function Header({ cartCount, onOpenCart }: { cartCount: number, o
           <Link to="/" className="flex items-center group">
             <div className="relative mix-blend-multiply transition-all duration-500 group-hover:scale-105">
               <img
-                src="/logo-full.png"
+                src="/logo-full.webp"
                 alt="Moon Spices & Groceries Logo"
+                fetchPriority="high"
+                decoding="async"
                 className="h-14 md:h-16 w-auto object-contain"
               />
             </div>

@@ -1,25 +1,26 @@
-import { useState } from 'react';
+import { Suspense, lazy, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { priceFor, imageFor } from './data';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
-import Shop from './pages/Shop';
-import ProductDetails from './pages/ProductDetails';
-import Checkout from './pages/Checkout';
-import About from './pages/About';
-import Contact from './pages/Contact';
-import Terms from './pages/Terms';
-import Privacy from './pages/Privacy';
-import Shipping from './pages/Shipping';
-import Track from './pages/Track';
-import Sitemap from './pages/Sitemap';
-import Login from './pages/Login';
-import Account from './pages/Account';
 import CartDrawer from './components/CartDrawer';
 import ScrollToTop from './components/ScrollToTop';
 import { AuthProvider } from './context/AuthContext';
 import { CartItem, Product } from './types';
+
+const Shop = lazy(() => import('./pages/Shop'));
+const ProductDetails = lazy(() => import('./pages/ProductDetails'));
+const Checkout = lazy(() => import('./pages/Checkout'));
+const About = lazy(() => import('./pages/About'));
+const Contact = lazy(() => import('./pages/Contact'));
+const Terms = lazy(() => import('./pages/Terms'));
+const Privacy = lazy(() => import('./pages/Privacy'));
+const Shipping = lazy(() => import('./pages/Shipping'));
+const Track = lazy(() => import('./pages/Track'));
+const Sitemap = lazy(() => import('./pages/Sitemap'));
+const Login = lazy(() => import('./pages/Login'));
+const Account = lazy(() => import('./pages/Account'));
 
 export default function App() {
   const [cart, setCart] = useState<CartItem[]>([]);
@@ -71,21 +72,23 @@ export default function App() {
           />
 
           <main className="flex-grow">
-            <Routes>
-              <Route path="/" element={<Home onAddToCart={handleAddToCart} />} />
-              <Route path="/shop" element={<Shop onAddToCart={handleAddToCart} />} />
-              <Route path="/product/:id" element={<ProductDetails onAddToCart={handleAddToCart} />} />
-              <Route path="/checkout" element={<Checkout cart={cart} onClearCart={handleClearCart} />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/terms" element={<Terms />} />
-              <Route path="/privacy" element={<Privacy />} />
-              <Route path="/shipping" element={<Shipping />} />
-              <Route path="/track" element={<Track />} />
-              <Route path="/sitemap" element={<Sitemap />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/account" element={<Account />} />
-            </Routes>
+            <Suspense fallback={<div className="min-h-[60vh]" />}>
+              <Routes>
+                <Route path="/" element={<Home onAddToCart={handleAddToCart} />} />
+                <Route path="/shop" element={<Shop onAddToCart={handleAddToCart} />} />
+                <Route path="/product/:id" element={<ProductDetails onAddToCart={handleAddToCart} />} />
+                <Route path="/checkout" element={<Checkout cart={cart} onClearCart={handleClearCart} />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="/terms" element={<Terms />} />
+                <Route path="/privacy" element={<Privacy />} />
+                <Route path="/shipping" element={<Shipping />} />
+                <Route path="/track" element={<Track />} />
+                <Route path="/sitemap" element={<Sitemap />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/account" element={<Account />} />
+              </Routes>
+            </Suspense>
           </main>
 
           <CartDrawer
