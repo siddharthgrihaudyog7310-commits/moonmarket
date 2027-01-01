@@ -211,7 +211,7 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-20">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-14">
             {PRODUCTS.filter(p => p.category === 'Whole Spices').slice(0, 6).map((product, idx) => (
               <motion.div
                 key={product.id}
@@ -221,7 +221,7 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
                 transition={{ delay: idx * 0.1 }}
               >
                 <div
-                  className="group relative aspect-[4/5] overflow-hidden mb-8 border border-brand-green/5 shadow-xl p-10"
+                  className="group relative aspect-[4/5] overflow-hidden mb-6 border border-brand-green/5 shadow-xl p-6 sm:p-8"
                   style={{ backgroundColor: PALETTE[idx % PALETTE.length] }}
                 >
                   <Link to={`/product/${product.id}`} className="block h-full">
@@ -244,14 +244,14 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
                     </button>
                   </div>
                 </div>
-                <div className="flex justify-between items-start">
-                  <div>
+                <div className="flex justify-between items-start gap-2">
+                  <div className="min-w-0 flex-1">
                     <Link to={`/product/${product.id}`}>
-                      <h4 className="text-lg font-sans font-semibold text-brand-green group-hover:text-brand-gold transition-colors leading-tight mb-1 truncate">{product.name}</h4>
+                      <h4 className="text-sm sm:text-base font-sans font-semibold text-brand-green group-hover:text-brand-gold transition-colors leading-tight mb-1 truncate">{product.name}</h4>
                     </Link>
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-brand-green/30">{product.category}</p>
+                    <p className="text-[9px] font-bold uppercase tracking-widest text-brand-green/30">{product.category}</p>
                   </div>
-                  <p className="text-base font-sans font-bold text-brand-green/60 uppercase tracking-wider">₹{product.price}</p>
+                  <p className="shrink-0 text-sm sm:text-base font-sans font-bold text-brand-green/60 uppercase tracking-wider">₹{product.price}</p>
                 </div>
               </motion.div>
             ))}
@@ -282,7 +282,7 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-20">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-14">
             {PRODUCTS.filter(p => p.category === 'Dry Fruits').slice(0, 6).map((product, idx) => (
               <motion.div
                 key={product.id}
@@ -292,7 +292,7 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
                 transition={{ delay: idx * 0.1 }}
               >
                 <div
-                  className="group relative aspect-[4/5] overflow-hidden mb-8 border border-brand-green/5 shadow-xl p-10"
+                  className="group relative aspect-[4/5] overflow-hidden mb-6 border border-brand-green/5 shadow-xl p-6 sm:p-8"
                   style={{ backgroundColor: PALETTE[idx % PALETTE.length] }}
                 >
                   <Link to={`/product/${product.id}`} className="block h-full">
@@ -315,14 +315,14 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
                     </button>
                   </div>
                 </div>
-                <div className="flex justify-between items-start">
-                  <div>
+                <div className="flex justify-between items-start gap-2">
+                  <div className="min-w-0 flex-1">
                     <Link to={`/product/${product.id}`}>
-                      <h4 className="text-lg font-sans font-semibold text-brand-green group-hover:text-brand-gold transition-colors leading-tight mb-1 truncate">{product.name}</h4>
+                      <h4 className="text-sm sm:text-base font-sans font-semibold text-brand-green group-hover:text-brand-gold transition-colors leading-tight mb-1 truncate">{product.name}</h4>
                     </Link>
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-brand-green/30">{product.category}</p>
+                    <p className="text-[9px] font-bold uppercase tracking-widest text-brand-green/30">{product.category}</p>
                   </div>
-                  <p className="text-base font-sans font-bold text-brand-green/60 uppercase tracking-wider">₹{product.price}</p>
+                  <p className="shrink-0 text-sm sm:text-base font-sans font-bold text-brand-green/60 uppercase tracking-wider">₹{product.price}</p>
                 </div>
               </motion.div>
             ))}
