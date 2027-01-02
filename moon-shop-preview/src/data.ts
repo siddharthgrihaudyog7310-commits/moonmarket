@@ -484,6 +484,7 @@ export const CATEGORY_COLORS: Record<string, string> = {
   'Dry Fruits': '#F0D9C7', // peach
   'Speciality Flours': '#F3E4C0', // gold sand
   'Combos': '#E6CFD6', // rose
+  'Bulk Items': '#C9A876', // bronze — distinct from the pastel product categories
 };
 
 export const PALETTE = ['#F3E4C0', '#F0D9C7', '#E6CFD6', '#DCE3C8', '#F1E3A8', '#D8E2E0'];

@@ -26,12 +26,14 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
   // A category with nothing in it yet isn't the same as filters matching
   // nothing — the empty state wording differs.
   const categoryIsEmpty =
-    activeCategory !== 'All' && !PRODUCTS.some((product) => product.category === activeCategory);
+    activeCategory !== 'All' &&
+    activeCategory !== 'Bulk Items' &&
+    !PRODUCTS.some((product) => product.category === activeCategory);
 
   const filteredProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     const filtered = PRODUCTS.filter(product => {
-      const matchesCategory = activeCategory === 'All' || product.category === activeCategory;
+      const matchesCategory = activeCategory === 'All' || activeCategory === 'Bulk Items' || product.category === activeCategory;
       const matchesSearch = !query || product.name.toLowerCase().includes(query) || product.category.toLowerCase().includes(query);
       return matchesCategory && matchesSearch;
     });
@@ -77,6 +79,23 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
           {PRODUCTS.length}
         </span>
       </button>
+      <button
+        onClick={() => { setSearchParams({ category: 'Bulk Items' }); onSelect?.(); }}
+        className={`group flex items-center justify-between gap-2 py-3 px-4 rounded-xl text-left transition-colors ${
+          activeCategory === 'Bulk Items' ? 'bg-brand-green text-white' : 'text-brand-green/70 hover:bg-brand-green/5'
+        }`}
+      >
+        <span className="flex items-center gap-3">
+          <span
+            className="w-2.5 h-2.5 rounded-full shrink-0"
+            style={{ backgroundColor: activeCategory === 'Bulk Items' ? '#fff' : CATEGORY_COLORS['Bulk Items'] }}
+          />
+          <span className="text-[13px] font-bold uppercase tracking-wider">Bulk Items</span>
+        </span>
+        <span className={`font-mono text-[10px] ${activeCategory === 'Bulk Items' ? 'text-white/60' : 'text-brand-green/35'}`}>
+          {PRODUCTS.length}
+        </span>
+      </button>
       {CATEGORIES.map((cat) => {
         const count = PRODUCTS.filter((p) => p.category === cat.name).length;
         const isActive = activeCategory === cat.name;
@@ -117,7 +136,7 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
         <div className="flex flex-col md:flex-row justify-between items-end md:items-center gap-6 mt-10 mb-10 pb-8 border-b border-brand-green/15">
           <div>
             <span className="text-brand-gold text-[10px] font-black uppercase tracking-[0.3em] block mb-2">
-              {activeCategory === 'All' ? 'Full Catalog' : activeCategory}
+              {activeCategory === 'All' ? 'Full Catalog' : activeCategory === 'Bulk Items' ? 'Stocking Up?' : activeCategory}
             </span>
             <h1 className="font-sans font-extrabold text-brand-green text-3xl lg:text-4xl">
               {activeCategory === 'All' ? 'Shop Everything' : activeCategory}

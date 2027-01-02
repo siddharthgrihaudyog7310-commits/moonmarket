@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { MessageCircle, Instagram } from 'lucide-react';
+import { MessageCircle, Instagram, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PRODUCTS, CATEGORIES, PALETTE, PRODUCT_TILE_BG } from '../data';
 import { Product } from '../types';
@@ -243,14 +243,13 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
                       referrerPolicy="no-referrer"
                     />
                   </Link>
-                  <div className="absolute bottom-0 left-0 right-0 p-8 z-20 bg-gradient-to-t from-brand-green/90 to-transparent sm:translate-y-full sm:group-hover:translate-y-0 transition-transform duration-500">
-                    <button
-                      onClick={() => onAddToCart(product)}
-                      className="w-full py-4 bg-brand-gold text-white font-bold uppercase text-[10px] tracking-[0.3em] hover:bg-white hover:text-brand-gold transition-colors"
-                    >
-                      Add to Cart
-                    </button>
-                  </div>
+                  <button
+                    onClick={() => onAddToCart(product)}
+                    aria-label={`Add ${product.name} to cart`}
+                    className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center rounded-full bg-brand-gold text-white shadow-lg hover:bg-brand-green transition-colors"
+                  >
+                    <Plus size={16} strokeWidth={2.5} />
+                  </button>
                 </div>
                 <div className="flex justify-between items-start gap-2">
                   <div className="min-w-0 flex-1">
@@ -314,14 +313,13 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
                       referrerPolicy="no-referrer"
                     />
                   </Link>
-                  <div className="absolute bottom-0 left-0 right-0 p-8 z-20 bg-gradient-to-t from-brand-green/90 to-transparent sm:translate-y-full sm:group-hover:translate-y-0 transition-transform duration-500">
-                    <button
-                      onClick={() => onAddToCart(product)}
-                      className="w-full py-4 bg-brand-gold text-white font-bold uppercase text-[10px] tracking-[0.3em] hover:bg-white hover:text-brand-gold transition-colors"
-                    >
-                      Add to Cart
-                    </button>
-                  </div>
+                  <button
+                    onClick={() => onAddToCart(product)}
+                    aria-label={`Add ${product.name} to cart`}
+                    className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center rounded-full bg-brand-gold text-white shadow-lg hover:bg-brand-green transition-colors"
+                  >
+                    <Plus size={16} strokeWidth={2.5} />
+                  </button>
                 </div>
                 <div className="flex justify-between items-start gap-2">
                   <div className="min-w-0 flex-1">
