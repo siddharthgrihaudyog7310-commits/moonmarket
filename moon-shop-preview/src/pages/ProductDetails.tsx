@@ -1,7 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowLeft, ShoppingBag, ShieldCheck, Truck, RefreshCcw, Minus, Plus, ZoomIn, X } from 'lucide-react';
-import { PRODUCTS, priceFor, imageFor, CATEGORY_COLORS } from '../data';
+import { PRODUCTS, priceFor, imageFor, PRODUCT_TILE_BG } from '../data';
 import { Product } from '../types';
 import { useEffect, useState } from 'react';
 import Accordion from '../components/Accordion';
@@ -123,7 +123,7 @@ export default function ProductDetails({ onAddToCart }: { onAddToCart: (product:
           >
             <button
               onClick={() => setIsZoomed(true)}
-              style={{ backgroundColor: CATEGORY_COLORS[product.category] ?? '#F3E4C0' }}
+              style={{ backgroundColor: PRODUCT_TILE_BG }}
               className="aspect-square w-full border border-brand-green/5 overflow-hidden flex items-center justify-center group relative cursor-zoom-in p-12"
             >
               {product.isBestseller && (
@@ -288,7 +288,7 @@ export default function ProductDetails({ onAddToCart }: { onAddToCart: (product:
             {PRODUCTS.filter((p) => p.id !== product.id && p.category === product.category).slice(0, 4).map((p) => (
               <Link key={p.id} to={`/product/${p.id}`} className="group">
                 <div
-                  style={{ backgroundColor: CATEGORY_COLORS[p.category] ?? '#F3E4C0' }}
+                  style={{ backgroundColor: PRODUCT_TILE_BG }}
                   className="aspect-square border border-brand-green/5 overflow-hidden mb-6 relative p-8"
                 >
                   <img src={p.image} loading="lazy" decoding="async" className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105" alt={p.name} />

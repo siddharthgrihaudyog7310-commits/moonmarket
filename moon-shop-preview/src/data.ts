@@ -487,3 +487,6 @@ export const CATEGORY_COLORS: Record<string, string> = {
 };
 
 export const PALETTE = ['#F3E4C0', '#F0D9C7', '#E6CFD6', '#DCE3C8', '#F1E3A8', '#D8E2E0'];
+
+/** Single shared background for every product photo tile, so product grids read as one consistent set regardless of category. */
+export const PRODUCT_TILE_BG = '#F3E4C0';

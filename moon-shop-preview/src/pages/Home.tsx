@@ -1,7 +1,7 @@
 import { motion } from 'motion/react';
 import { MessageCircle, Instagram } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { PRODUCTS, CATEGORIES, PALETTE, CATEGORY_COLORS } from '../data';
+import { PRODUCTS, CATEGORIES, PALETTE, PRODUCT_TILE_BG } from '../data';
 import { Product } from '../types';
 import ErrorBoundary from '../components/ErrorBoundary';
 import IntroSplash from '../components/IntroSplash';
@@ -230,7 +230,7 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
               >
                 <div
                   className="group relative aspect-[4/5] overflow-hidden mb-6 border border-brand-green/5 shadow-xl p-6 sm:p-8"
-                  style={{ backgroundColor: CATEGORY_COLORS['Whole Spices'] }}
+                  style={{ backgroundColor: PRODUCT_TILE_BG }}
                 >
                   <Link to={`/product/${product.id}`} className="block h-full">
                     <div className="absolute inset-0 bg-brand-green translate-y-full group-hover:translate-y-0 transition-transform duration-700 z-10 opacity-10 pointer-events-none" />
@@ -301,7 +301,7 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
               >
                 <div
                   className="group relative aspect-[4/5] overflow-hidden mb-6 border border-brand-green/5 shadow-xl p-6 sm:p-8"
-                  style={{ backgroundColor: CATEGORY_COLORS['Dry Fruits'] }}
+                  style={{ backgroundColor: PRODUCT_TILE_BG }}
                 >
                   <Link to={`/product/${product.id}`} className="block h-full">
                     <div className="absolute inset-0 bg-brand-green translate-y-full group-hover:translate-y-0 transition-transform duration-700 z-10 opacity-10 pointer-events-none" />

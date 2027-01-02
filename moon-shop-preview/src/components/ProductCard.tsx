@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Plus } from 'lucide-react';
 import { Product } from '../types';
-import { CATEGORY_COLORS } from '../data';
+import { PRODUCT_TILE_BG } from '../data';
 
 interface ProductCardProps {
   product: Product;
@@ -9,7 +9,7 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product, onAddToCart }: ProductCardProps) {
-  const tileColor = CATEGORY_COLORS[product.category] ?? '#F3E4C0';
+  const tileColor = PRODUCT_TILE_BG;
   const discountPct = product.originalPrice
     ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
     : null;
