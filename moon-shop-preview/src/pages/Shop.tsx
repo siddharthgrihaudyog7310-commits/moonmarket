@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { motion } from 'motion/react';
-import { ChevronDown, Check } from 'lucide-react';
+import { ChevronDown, LayoutGrid, SlidersHorizontal, X } from 'lucide-react';
 import { PRODUCTS, CATEGORIES, CATEGORY_COLORS } from '../data';
 import ProductCard from '../components/ProductCard';
 import { Product } from '../types';
@@ -21,6 +21,7 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
   const searchQuery = searchParams.get('search') || '';
   const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [isSortOpen, setIsSortOpen] = useState(false);
+  const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
 
   // A category with nothing in it yet isn't the same as filters matching
   // nothing — the empty state wording differs.
@@ -63,15 +64,75 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
     return order.map((key) => ({ key, items: map.get(key)! }));
   }, [filteredProducts]);
 
+  const CategoryList = ({ onSelect }: { onSelect?: () => void }) => (
+    <nav className="flex flex-col">
+      <button
+        onClick={() => { setSearchParams({}); onSelect?.(); }}
+        className={`group flex items-center justify-between gap-2 py-3 px-4 rounded-xl text-left transition-colors ${
+          activeCategory === 'All' ? 'bg-brand-green text-white' : 'text-brand-green/70 hover:bg-brand-green/5'
+        }`}
+      >
+        <span className="text-[13px] font-bold uppercase tracking-wider">All Products</span>
+        <span className={`font-mono text-[10px] ${activeCategory === 'All' ? 'text-white/60' : 'text-brand-green/35'}`}>
+          {PRODUCTS.length}
+        </span>
+      </button>
+      {CATEGORIES.map((cat) => {
+        const count = PRODUCTS.filter((p) => p.category === cat.name).length;
+        const isActive = activeCategory === cat.name;
+        return (
+          <button
+            key={cat.name}
+            onClick={() => { setSearchParams({ category: cat.name }); onSelect?.(); }}
+            className={`group flex items-center justify-between gap-2 py-3 px-4 rounded-xl text-left transition-colors ${
+              isActive ? 'bg-brand-green text-white' : 'text-brand-green/70 hover:bg-brand-green/5'
+            }`}
+          >
+            <span className="flex items-center gap-3">
+              <span
+                className="w-2.5 h-2.5 rounded-full shrink-0"
+                style={{ backgroundColor: isActive ? '#fff' : CATEGORY_COLORS[cat.name] }}
+              />
+              <span className="text-[13px] font-bold uppercase tracking-wider">{cat.name}</span>
+            </span>
+            <span className={`font-mono text-[10px] ${isActive ? 'text-white/60' : 'text-brand-green/35'}`}>
+              {count}
+            </span>
+          </button>
+        );
+      })}
+    </nav>
+  );
+
   return (
-    <div className="bg-brand-cream min-h-screen pt-32 pb-24">
+    <div className="bg-brand-cream min-h-screen pt-28 pb-24">
+      {/* Category banner strip */}
+      <div
+        className="h-2 w-full transition-colors duration-500"
+        style={{ backgroundColor: activeCategory !== 'All' ? CATEGORY_COLORS[activeCategory] ?? '#1B3022' : '#1B3022' }}
+      />
+
       <div className="max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12">
         {/* Top bar */}
-        <div className="flex flex-col md:flex-row justify-between items-end md:items-center gap-6 mb-12 pb-8 border-b border-brand-green/15">
-          <h1 className="font-sans font-extrabold text-brand-green text-3xl lg:text-4xl">Shop</h1>
+        <div className="flex flex-col md:flex-row justify-between items-end md:items-center gap-6 mt-10 mb-10 pb-8 border-b border-brand-green/15">
+          <div>
+            <span className="text-brand-gold text-[10px] font-black uppercase tracking-[0.3em] block mb-2">
+              {activeCategory === 'All' ? 'Full Catalog' : activeCategory}
+            </span>
+            <h1 className="font-sans font-extrabold text-brand-green text-3xl lg:text-4xl">
+              {activeCategory === 'All' ? 'Shop Everything' : activeCategory}
+            </h1>
+          </div>
 
-          <div className="flex flex-wrap items-center gap-8 text-[10px] font-bold uppercase tracking-[0.2em] text-brand-green/40">
+          <div className="flex flex-wrap items-center gap-6 text-[10px] font-bold uppercase tracking-[0.2em] text-brand-green/40">
             <span>{filteredProducts.length} Products</span>
+            <button
+              onClick={() => setIsMobileFiltersOpen(true)}
+              className="lg:hidden flex items-center gap-2 text-brand-green border border-brand-green/15 rounded-full px-4 py-2"
+            >
+              <SlidersHorizontal size={12} />
+              Categories
+            </button>
             <div className="relative" onMouseLeave={() => setIsSortOpen(false)}>
               <button
                 onClick={() => setIsSortOpen((v) => !v)}
@@ -81,7 +142,7 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
                 <ChevronDown size={12} strokeWidth={3} className={`transition-transform ${isSortOpen ? 'rotate-180' : ''}`} />
               </button>
               {isSortOpen && (
-                <div className="absolute right-0 top-full mt-2 w-56 bg-white border border-brand-green/10 shadow-xl z-30 py-2">
+                <div className="absolute right-0 top-full mt-2 w-56 bg-white border border-brand-green/10 shadow-xl z-30 py-2 rounded-xl overflow-hidden">
                   {(Object.keys(SORT_LABELS) as SortOption[]).map((option) => (
                     <button
                       key={option}
@@ -102,45 +163,37 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
           </div>
         </div>
 
-        {/* Category Tabs — rounded pill filters */}
-        <h3 className="font-sans font-bold text-brand-green text-lg mb-5">Categories</h3>
-        <div className="flex flex-wrap gap-3 mb-14">
-          <button
-            onClick={() => setSearchParams({})}
-            style={activeCategory === 'All' ? { backgroundColor: '#1B3022' } : undefined}
-            className={`flex items-center gap-2 px-6 py-3 rounded-full text-center whitespace-nowrap transition-all ${
-              activeCategory === 'All'
-                ? 'text-white shadow-md'
-                : 'text-brand-green/60 bg-white border border-brand-green/15 hover:border-brand-green/40'
-            }`}
-          >
-            <span className="text-[12px] font-bold uppercase tracking-[0.12em]">All</span>
-            <span className="font-mono text-[10px] opacity-60">{PRODUCTS.length}</span>
-          </button>
-          {CATEGORIES.map(cat => {
-            const count = PRODUCTS.filter((p) => p.category === cat.name).length;
-            const isActive = activeCategory === cat.name;
-            return (
-              <button
-                key={cat.name}
-                onClick={() => setSearchParams({ category: cat.name })}
-                style={isActive ? { backgroundColor: CATEGORY_COLORS[cat.name] } : undefined}
-                className={`flex items-center gap-2 px-6 py-3 rounded-full text-center whitespace-nowrap transition-all ${
-                  isActive
-                    ? 'text-brand-green shadow-md scale-[1.03]'
-                    : 'text-brand-green/60 bg-white border border-brand-green/15 hover:border-brand-green/40'
-                }`}
-              >
-                <span className="text-[12px] font-bold uppercase tracking-[0.12em]">{cat.name}</span>
-                <span className="font-mono text-[10px] opacity-60">{count}</span>
-              </button>
-            );
-          })}
-        </div>
+        <div className="lg:grid lg:grid-cols-[220px_1fr] lg:gap-12">
+          {/* Desktop sidebar */}
+          <aside className="hidden lg:block">
+            <div className="sticky top-28 bg-white rounded-2xl p-3 shadow-sm">
+              <div className="flex items-center gap-2 px-4 pt-2 pb-3 text-brand-green/40">
+                <LayoutGrid size={14} />
+                <span className="text-[11px] font-black uppercase tracking-[0.2em]">Categories</span>
+              </div>
+              <CategoryList />
+            </div>
+          </aside>
 
-        {/* Product Grid */}
-        <div>
-          {searchQuery && (
+          {/* Mobile filter drawer */}
+          {isMobileFiltersOpen && (
+            <div className="fixed inset-0 z-50 lg:hidden">
+              <div className="absolute inset-0 bg-black/40" onClick={() => setIsMobileFiltersOpen(false)} />
+              <div className="absolute right-0 top-0 h-full w-[80%] max-w-sm bg-brand-cream p-6 overflow-y-auto">
+                <div className="flex items-center justify-between mb-6">
+                  <span className="text-[11px] font-black uppercase tracking-[0.2em] text-brand-green/50">Categories</span>
+                  <button onClick={() => setIsMobileFiltersOpen(false)} aria-label="Close filters">
+                    <X size={20} className="text-brand-green" />
+                  </button>
+                </div>
+                <CategoryList onSelect={() => setIsMobileFiltersOpen(false)} />
+              </div>
+            </div>
+          )}
+
+          {/* Product Grid */}
+          <div>
+            {searchQuery && (
               <div className="flex items-center gap-3 mb-10 text-[11px] font-bold uppercase tracking-widest text-brand-green/60">
                 <span>
                   Showing results for <span className="text-brand-green">"{searchQuery}"</span>
@@ -173,7 +226,7 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
                         </span>
                       )}
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+                    <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
                       {items.map((product) => (
                         <motion.div
                           layout
@@ -193,7 +246,7 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
                 ))}
               </div>
             ) : (
-              <div className="border border-brand-green/15 p-20 text-center">
+              <div className="bg-white rounded-2xl p-20 text-center">
                 {categoryIsEmpty ? (
                   <>
                     <p className="font-sans font-extrabold text-brand-green text-2xl">This collection is coming soon.</p>
@@ -219,6 +272,7 @@ export default function Shop({ onAddToCart }: { onAddToCart: (product: Product) 
               </div>
             )}
           </div>
+        </div>
       </div>
     </div>
   );
