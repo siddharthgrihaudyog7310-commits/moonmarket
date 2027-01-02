@@ -50,8 +50,12 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
       </div>
 
       {/* Hero Banner — text-only, no product photography, generous whitespace */}
-      <section className="bg-brand-cream py-24 sm:py-32">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
+      <section className="relative bg-brand-cream py-24 sm:py-32 overflow-hidden">
+        <div
+          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[600px] rounded-full opacity-40 blur-3xl"
+          style={{ background: 'radial-gradient(closest-side, rgba(193,143,88,0.25), rgba(193,143,88,0))' }}
+        />
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 relative">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -124,7 +128,7 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
                 <Link
                   key={cat.name}
                   to={`/shop?category=${cat.name}`}
-                  className="group rounded-2xl p-6 sm:p-8 flex flex-col items-center gap-4 transition-transform duration-300 hover:-translate-y-1"
+                  className="group rounded-2xl p-6 sm:p-8 flex flex-col items-center gap-4 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1.5"
                   style={{ backgroundColor: PALETTE[idx % PALETTE.length] }}
                 >
                   <img
@@ -146,7 +150,7 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
       </section>
 
       {/* Bestsellers — real isBestseller-flagged products, horizontal scroll for a livelier feel */}
-      <section className="pb-20 lg:pb-28 bg-brand-cream">
+      <section className="py-20 lg:py-28 bg-[#F1E3A8]/20">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
           <div className="flex items-end justify-between gap-6 border-b border-brand-green/15 pb-6 mb-8">
             <h2 className="font-sans font-extrabold text-brand-green text-2xl sm:text-3xl">Bestsellers</h2>
@@ -178,8 +182,12 @@ export default function Home({ onAddToCart }: { onAddToCart: (product: Product) 
       <StoryVideo />
 
       {/* Bulk Orders CTA Banner */}
-      <section className="bg-brand-green py-16 lg:py-20">
-        <div className="max-w-[1400px] mx-auto px-6 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+      <section className="relative bg-brand-green py-16 lg:py-20 overflow-hidden">
+        <div
+          className="pointer-events-none absolute top-1/2 -right-40 -translate-y-1/2 w-[500px] h-[500px] rounded-full opacity-20 blur-3xl"
+          style={{ background: 'radial-gradient(closest-side, rgba(193,143,88,0.6), rgba(193,143,88,0))' }}
+        />
+        <div className="max-w-[1400px] mx-auto px-6 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left relative">
           <div>
             <span className="text-brand-gold text-[10px] font-black uppercase tracking-[0.5em] block mb-3">For Shops, Events &amp; Gifting</span>
             <h3 className="font-sans font-extrabold text-2xl md:text-3xl text-white leading-tight">
